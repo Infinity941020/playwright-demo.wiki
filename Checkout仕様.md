@@ -1,4 +1,4 @@
-# Checkout仕様
+# Checkout仕様（E2Eテスト設計）
 
 ## ■ 概要
 
