@@ -50,7 +50,7 @@ https://www.saucedemo.com/
 - MenuPage（ハンバーガーメニュー操作）
 - LoginPage（遷移後確認）
 
-👉 UI操作を分離し、責務を明確化
+→ UI操作を分離し、責務を明確化
 
 ---
 
@@ -62,7 +62,7 @@ https://www.saucedemo.com/
 - Logoutクリック
 - ログイン画面遷移確認
 
-👉 シナリオ単位での再利用性を確保
+→ シナリオ単位での再利用性を確保
 
 ---
 
