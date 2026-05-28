@@ -36,6 +36,8 @@ POST /api/checkout
 - userId
 - totalPrice
 
+各項目は購入処理実行前にバリデーション対象となります。
+
 ---
 
 ## ■ レスポンス仕様
@@ -144,6 +146,7 @@ Checkout APIはMSWにより完全Mock化されています。
 - expect分離
 - テスト可読性向上
 - 再利用性向上
+- 検証責務の明確化
 
 ---
 
@@ -176,7 +179,7 @@ Checkout APIはMSWにより完全Mock化されています。
 `id` と `checkoutId`
 の仕様不一致が存在しました。
 
-現在はMSWレスポンス仕様へ統一されています。
+現在はMSWレスポンス仕様とAssertion実装を統一しています。
 
 ### ■ 修正内容
 
