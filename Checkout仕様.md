@@ -14,13 +14,26 @@ Checkout機能はECサイトにおける購入フローを再現したE2Eテス�
 
 ---
 
-## ■ フロー概要
+## ■ フロー仕様
 
-Inventory（商品一覧）  
-→ Cart（カート）  
-→ Checkout Step1（情報入力）  
-→ Checkout Step2（確認画面）  
+Checkoutは以下の画面遷移フローで構成されます。
+
+Inventory（商品一覧）
+→ Cart（カート）
+→ Checkout Step1（情報入力）
+→ Checkout Step2（確認画面）
 → Complete（完了画面）
+
+---
+
+## ■ 状態遷移仕様
+
+Checkoutはユーザー操作により以下の状態変化を行います。
+
+- 商品選択 → Cart追加
+- 情報入力 → Step2遷移
+- Confirm → Complete遷移
+- Cancel → 前画面復帰
 
 ---
 
@@ -79,15 +92,16 @@ E2Eにおける購入フローの正常動作を確認する
 
 ### ■ Flow設計
 
-Checkoutは複数画面をまたぐため、Flow層でシナリオ管理を行っています。
+Checkoutは複数画面を跨ぐため、Flow層で業務シナリオを管理しています。
 
-- Page Object：画面単位の操作
-- Flow：ユーザー操作シナリオ単位
+- Page Object：画面単位の操作責務
+- Flow：複数画面を跨ぐ業務シナリオ
 
-目的：
-- テスト可読性向上
-- 再利用性向上
-- 保守性向上
+### ■ Flowの役割
+
+- ユーザー操作のシナリオ化
+- UI操作の集約（Page Objectとの責務分離）
+- テストコードの重複排除
 
 ---
 
