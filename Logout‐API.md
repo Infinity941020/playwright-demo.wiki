@@ -40,7 +40,7 @@ POST /api/logout
 ### ■ 未認証系
 
 - status：401
-- unauthorized返却
+- unauthorized error返却
 
 ---
 
@@ -77,7 +77,7 @@ POST /api/logout
 - successレスポンス
 - unauthorizedレスポンス
 - errorレスポンス
-- セッション終了制御
+- 認証状態制御
 
 ---
 
@@ -136,6 +136,7 @@ request処理はhelperへ分離しています。
 目的：
 
 - API処理共通化
+- request生成共通化
 - テスト簡略化
 - 再利用性向上
 
