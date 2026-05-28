@@ -31,16 +31,16 @@ E2E自動テストプロジェクトの設計・仕様整理です。
 
 ---
 
-## ■ 各仕様ページ（UI）
+## ■ 各仕様ページ
 
-- [Login仕様](./Login仕様)
-- [Cart仕様](./Cart仕様)
-- [Checkout仕様](./Checkout仕様)
-- [Logout仕様](./Logout仕様)
-- [CI / テスト設計](./CI-テスト設計)
+### UI仕様
 
----
+- [[UI Test Specifications]]
 
-## ■ 各仕様ページ（API）
+### API仕様
 
-- [APIテスト仕様まとめ](./API‐Overview)
+- [[API Test Specifications]]
+
+### テスト基盤
+
+- [[CI / テスト設計]]
