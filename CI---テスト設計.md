@@ -15,13 +15,13 @@ UI / API / MSW / Flow / Fixture を統合した
 
 本プロジェクトは以下の責務分離構成を採用しています。
 
-- Spec層
-- Flow層
-- Page Object層
-- Fixture層
-- Helper層
-- Assertion層
-- Schema層
+- Spec層（業務シナリオ）
+- Flow層（業務フロー）
+- Page Object層（UI操作）
+- Fixture層（前処理共通化）
+- Helper層（API補助処理）
+- Assertion層（検証責務）
+- Schema層（レスポンス構造管理）
 
 ---
 
@@ -81,7 +81,7 @@ UI操作を管理します。
 例：
 
 - ログイン状態共有
-- request/context生成
+- API request/context生成
 - storageState再利用
 
 目的：
@@ -197,6 +197,7 @@ msw.setup.tsでlifecycleを制御しています。
 - Playwright Test実行
 - 全E2Eテスト自動実行
 - APIテスト自動実行
+- Pull Request時自動実行
 
 ---
 
@@ -241,4 +242,5 @@ CIでは安定性向上のため以下を採用しています。
 
 本プロジェクトは SauceDemo を対象として構築されています。
 
+対象サイト：
 https://www.saucedemo.com/
