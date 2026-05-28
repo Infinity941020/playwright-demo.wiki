@@ -117,6 +117,21 @@ Page["Page層：UI操作層"]
 Spec --> Flow --> Page
 ```
 
+```ts
+export class LoginFlow {
+  constructor(private loginPage: LoginPage) {}
+
+  async login(username: string, password: string) {
+    await this.loginPage.open();
+
+    await this.loginPage.enterUsername(username);
+    await this.loginPage.enterPassword(password);
+
+    await this.loginPage.clickLogin();
+  }
+}
+```
+
 ---
 
 ## ■ Page Object層（UI操作層）
