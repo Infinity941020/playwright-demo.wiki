@@ -8,6 +8,40 @@
 本プロジェクトは Playwright + TypeScript を基盤とし、  
 UI操作・業務フロー・テストシナリオを責務分離した多層構造を採用しています。
 
+```mermaid
+flowchart TD
+
+subgraph Spec層["Spec層（業務シナリオ層）"]
+A[Test Case]
+end
+
+subgraph Flow層["Flow層（業務API層）"]
+B[LoginFlow]
+C[CartFlow]
+D[CheckoutFlow]
+E[LogoutFlow]
+end
+
+subgraph Page層["Page層（UI操作層）"]
+F[LoginPage]
+G[InventoryPage]
+H[CartPage]
+I[CheckoutPage]
+J[HeaderComponent]
+end
+
+A --> B
+A --> C
+A --> D
+A --> E
+
+B --> F
+C --> G
+C --> H
+D --> I
+E --> F
+```
+
 ---
 
 ## ■ アーキテクチャ構成
@@ -72,6 +106,16 @@ Spec → Flow → Page Object の順で依存関係を構成しています。
 - addItemsToCart()
 - completeCheckout()
 - logout()
+
+```mermaid
+flowchart LR
+
+Spec["Spec層：業務シナリオ層"]
+Flow["Flow層：業務API層（UI隠蔽）"]
+Page["Page層：UI操作層"]
+
+Spec --> Flow --> Page
+```
 
 ---
 
