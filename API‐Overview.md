@@ -46,8 +46,9 @@ APIテストは以下構造で設計されています。
 
 ### ■ 業務系
 
-- [Cart API](./Cart‐API)
-- Checkout API
+- [Cart API](./Cart-API)
+- [Checkout API](./Checkout‐API)
+
 ### ■ セッション系
 
 - Logout API
