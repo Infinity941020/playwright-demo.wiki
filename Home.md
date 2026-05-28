@@ -44,8 +44,3 @@ E2E自動テストプロジェクトの設計・仕様整理です。
 ## ■ 各仕様ページ（API）
 
 - [APIテスト仕様まとめ](./API‐Overview)
-- Login API仕様
-- Cart API仕様
-- Checkout API仕様
-- Logout API仕様
-- API設計まとめ（Overview）
