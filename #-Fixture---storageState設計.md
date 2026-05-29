@@ -29,6 +29,17 @@ Fixtureを利用することで、
 - auth.setup.ts
 - storageState拡張対応構造
 
+```mermaid
+flowchart TD
+
+Spec["Spec Test"]
+Fixture["loginFixture"]
+Login["Login処理"]
+Page["loggedPage"]
+
+Spec --> Fixture --> Login --> Page
+```
+
 ---
 
 ## ■loginFixture.ts
@@ -48,6 +59,18 @@ Spec層から認証処理を排除しています。
 各テストでは、
 loggedPageを利用することで
 ログイン処理を直接記述せずにテスト実行可能です。
+
+```ts
+test(
+  '商品追加できること',
+  async ({ loggedPage }) => {
+
+    await loggedPage.goto('/inventory.html');
+
+    // test logic
+  }
+);
+```
 
 ---
 
@@ -69,6 +92,17 @@ storageStateによる認証状態永続化へ
 これにより、
 ログイン処理を毎回実行せず、
 認証済み状態を再利用可能です。
+
+```mermaid
+flowchart TD
+
+Setup["auth.setup.ts"]
+Auth["認証実行"]
+State["storageState保存"]
+Test["Playwright Test"]
+
+Setup --> Auth --> State --> Test
+```
 
 ---
 
