@@ -1,15 +1,41 @@
 # UI Test Specifications
 
-本セクションでは、UI E2Eテスト仕様を管理します。
+本セクションでは、UI E2Eテスト仕様および  
+共通設計を管理します。
 
 ---
 
 ## ■ 対象機能
 
-- [Login仕様](./Login仕様)
-- [Cart仕様](./Cart仕様)
-- [Checkout仕様](./Checkout仕様)
-- [Logout仕様](./Logout仕様)
+- [[Login仕様]]
+- [[Cart仕様]]
+- [[Checkout仕様]]
+- [[Logout仕様]]
+
+---
+
+## ■ 共通設計
+
+### ■ テスト戦略 / 設計思想
+
+- [[テスト設計方針（詳細設計）]]
+- [[テスト戦略（状態ベース設計）]]
+- [[テストケース設計]]
+
+---
+
+### ■ UIアーキテクチャ
+
+- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
+- [[Flow Layer設計]]
+- [[Page Object設計]]
+- [[Fixture / storageState設計]]
+
+---
+
+### ■ テスト実装戦略
+
+- [[Data-driven testing設計]]
 
 ---
 
@@ -19,3 +45,4 @@
 - Page Object Model採用
 - Flowによる業務シナリオ抽象化
 - UI責務とAPI責務の分離
+- 保守性・再利用性重視
