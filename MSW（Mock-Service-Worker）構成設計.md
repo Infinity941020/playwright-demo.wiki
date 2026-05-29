@@ -156,12 +156,57 @@ export const server = setupServer(
 
 ## ■ライフサイクル
 
-MSWはPlaywright lifecycleと統合されています。
+MSWはPlaywrightのテストライフサイクルと統合されており、  
+各テスト実行フェーズごとに以下の流れで制御されます。
+
+---
+
+### ■実行フロー
 
 - テスト開始時：server.listen()
-- テスト中：handler intercept
-- テスト終了後：resetHandlers
-- 全体終了時：server.close()
+- テスト実行中：handler intercept（リクエスト補足）
+- テスト終了後：server.resetHandlers()
+- 全テスト終了時：server.close()
+
+```mermaid
+flowchart TD
+
+TestStart["テスト開始"]
+Listen["server.listen()"]
+Execute["テスト実行"]
+Intercept["MSW intercept"]
+Reset["server.resetHandlers()"]
+Close["server.close()"]
+
+TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
+```
+
+---
+
+### ■設計意図
+
+このライフサイクル制御により以下を実現しています：
+
+- テスト間の状態汚染防止
+- handler状態の初期化保証
+- CI環境での安定した再現性
+- 未定義APIの影響排除（onUnhandledRequest制御）
+
+---
+
+### ■実装場所
+
+ライフサイクル制御は以下のファイルに集約されています：
+
+- tests/setup/msw.setup.ts
+
+---
+
+### ■補足
+
+- listen/reset/closeはすべてテストスコープごとに管理
+- handler状態はテスト間で完全にリセットされる設計
+- Playwright lifecycle hookと統合されている
 
 ---
 
