@@ -10,10 +10,10 @@ UIテストとは独立し、HTTPレベルでの契約テストを目的とし�
 
 本プロジェクトでは以下APIを対象としています。
 
-- [[Login API]]
-- [[Cart API]]
-- [[Checkout API]]
-- [[Logout API]]
+- [[Login-API]]
+- [[Cart-API]]
+- [[Checkout-API]]
+- [[Logout-API]]
 
 ---
 
