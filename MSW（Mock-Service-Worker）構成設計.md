@@ -26,6 +26,8 @@ MSWは以下の目的で導入されています：
 
 MSWは以下の位置に存在する「Mock Layer」です：
 
+- MSWテストフロー図（Test → Server → Handler → Response）
+
 ```mermaid
 flowchart TD
 
@@ -108,6 +110,8 @@ APIごとに責務分離されたhandlerで構成されています。
 
 全handlerはindex.tsで統合管理されます。
 
+- handlers/index.ts（統合構造）
+
 ```mermaid
 flowchart TD
 
@@ -134,6 +138,7 @@ Index --> Logout
 MSW serverはsetupServerで構築されています。
 
 - server.ts（server定義）
+
 ```ts
 import { setupServer } from 'msw/node';
 
