@@ -1,4 +1,3 @@
-
 # APIテスト仕様まとめ（E2Eテスト設計）
 
 本WikiはECサイト（SauceDemo）におけるAPIテスト仕様をまとめたものです。
@@ -9,12 +8,26 @@ UIテストとは独立し、HTTPレベルでの契約テストを目的とし�
 
 ## ■ APIテスト対象
 
-本プロジェクトでは以下4つのAPIを対象としています。
+本プロジェクトでは以下APIを対象としています。
 
-- Login API（認証）
-- Cart API（カート操作）
-- Checkout API（購入処理）
-- Logout API（セッション終了）
+- [[Login API]]
+- [[Cart API]]
+- [[Checkout API]]
+- [[Logout API]]
+
+---
+
+## ■ API共通設計
+
+### ■ API設計 / テスト思想
+
+- [[API Testing（補助検証レイヤー）]]
+
+---
+
+### ■ Mock / MSW設計
+
+- [[MSW（Mock Service Worker）構成設計]]
 
 ---
 
@@ -35,23 +48,6 @@ APIテストは以下構造で設計されています。
 - Helper層：補助処理
 - MSW層：モック制御
 - Schema層：レスポンス検証
-
----
-
-## ■ API一覧
-
-### ■ 認証系
-
-- [Login API](./Login‐API)
-
-### ■ 業務系
-
-- [Cart API](./Cart‐API)
-- [Checkout API](./Checkout‐API)
-
-### ■ セッション系
-
-- [Logout API](./Logout‐API)
 
 ---
 
