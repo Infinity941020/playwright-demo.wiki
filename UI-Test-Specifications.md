@@ -35,7 +35,7 @@
 
 ### ■ テスト実装戦略
 
-- [[Data-driven testing設計]]
+- [[Data‐driven testing設計]]
 
 ---
 
