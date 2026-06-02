@@ -29,6 +29,36 @@ CIはテスト実行基盤であると同時に、
 
 ### ■ テストアーキテクチャ
 
+```mermaid
+flowchart TD
+
+UI["UI E2E Tests（Playwright）"]
+API["API Tests（Contract Validation）"]
+
+Fixture["Fixture Layer（業務API抽象化）"]
+Helper["API Helper Layer（HTTP実行統一）"]
+
+Assert["Assertion Layer（検証）"]
+Schema["Schema Layer（型・構造定義）"]
+
+MSW["MSW Mock Layer（HTTP制御）"]
+BE["Backend API（ReqRes / Mock / Local）"]
+
+CI["CI（GitHub Actions）"]
+
+UI --> CI
+API --> CI
+
+CI --> Fixture
+CI --> Helper
+
+Helper --> MSW
+MSW --> BE
+
+Helper --> Assert
+Helper --> Schema
+```
+
 - [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 - [[Flow Layer設計]]
 - [[Page Object設計]]
