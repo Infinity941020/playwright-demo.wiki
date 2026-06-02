@@ -2,17 +2,19 @@
 
 ## ■概要
 
-本プロジェクトでは、APIテストの安定化および外部依存排除のために
+本プロジェクトでは、APIテストの安定化および外部依存排除のために  
 MSW（Mock Service Worker）を利用しています。
 
-MSWは実APIの代替レイヤーとして動作し、
+MSWは実APIの代替レイヤーとして動作し、  
 UIテストおよびAPIテストの両方で共通のレスポンス制御を実現します。
 
 ---
 
 ## ■MSWの役割
 
-MSWは以下の目的で導入されています：
+MSWはテスト実行環境におけるモック制御レイヤーとして機能します。
+
+主な目的：
 
 - 外部API依存の排除
 - APIレスポンスの完全制御
@@ -31,25 +33,33 @@ MSWは以下の位置に存在する「Mock Layer」です：
 ```mermaid
 flowchart TD
 
-Spec["Spec層（テストケース定義）"]
-API["API Layer（実行制御）"]
-Assert["Assertion Layer（検証）"]
-Schema["Schema Layer（型・構造検証）"]
-Helper["Helper Layer（補助処理）"]
+Server["MSW Server"]
+Index["handlers/index.ts"]
+Login["loginHandlers"]
+User["userHandlers"]
+Cart["cartHandlers"]
+Checkout["checkoutHandlers"]
+Logout["logoutHandlers"]
 
-Spec --> API
-API --> Assert
-API --> Schema
-API --> Helper
+Server --> Index
+Index --> Login
+Index --> User
+Index --> Cart
+Index --> Checkout
+Index --> Logout
 ```
 
 ---
 
 ## ■テストとの関係
 
-MSWはテスト実行時に以下の流れで動作します：
+MSWはテスト実行時に以下のフローで動作します：
 
-- MSW Lifecycle（server.listen → intercept → response → reset → close）
+- server.listen()
+- request intercept
+- response生成
+- server.resetHandlers()
+- server.close()
 
 ```mermaid
 flowchart TD
@@ -112,23 +122,14 @@ APIごとに責務分離されたhandlerで構成されています。
 
 - handlers/index.ts（統合構造）
 
-```mermaid
-flowchart TD
-
-Server["MSW Server"]
-Index["handlers/index.ts"]
-Login["loginHandlers"]
-User["userHandlers"]
-Cart["cartHandlers"]
-Checkout["checkoutHandlers"]
-Logout["logoutHandlers"]
-
-Server --> Index
-Index --> Login
-Index --> User
-Index --> Cart
-Index --> Checkout
-Index --> Logout
+```ts
+export const handlers = [
+  ...loginHandlers,
+  ...userHandlers,
+  ...cartHandlers,
+  ...checkoutHandlers,
+  ...logoutHandlers
+];
 ```
 
 ---
@@ -207,14 +208,6 @@ TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
 
 ---
 
-### ■補足
-
-- listen/reset/closeはすべてテストスコープごとに管理
-- handler状態はテスト間で完全にリセットされる設計
-- Playwright lifecycle hookと統合されている
-
----
-
 ## ■設計思想
 
 本構成は以下を目的としています：
@@ -240,5 +233,5 @@ TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
 ## ■補足
 
 - UIテストとAPIテストの両方から利用可能
-- MSWは「テスト補助層」であり本番APIではない
+- MSWはテスト補助層であり本番APIではない
 - 実APIと同じインターフェース設計を維持
