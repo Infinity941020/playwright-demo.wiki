@@ -32,7 +32,7 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 本APIテストは以下の責務分離構造で構成されています。
 
 - Spec層：テストシナリオ（業務検証）
-- Fixture層：業務APIインターフェース（Login / Cart / Checkout / Logout）
+- Fixture層：業務フロー用APIインターフェース（テスト用抽象化レイヤー）
 - apiHelper層：HTTPリクエスト実行の統一レイヤー
 - MSW / ReqRes層：API実体（Mock / 外部API）
 - Schema層：レスポンス型・構造定義
@@ -41,7 +41,30 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 
 ## ■ APIテスト全体アーキテクチャ
 
-👉 **ここにAPI全体アーキテクチャ図を挿入する**
+```mermaid
+flowchart TD
+
+Spec["Spec層<br>（APIテストケース）"]
+
+Fixture["Fixture層<br>（業務APIインターフェース）"]
+
+APIHelper["apiHelper層<br>（HTTP実行統一レイヤー）"]
+
+Assert["Assertion層<br>（レスポンス検証）"]
+
+Schema["Schema層<br>（型・構造定義）"]
+
+MSW["MSW Mock Layer<br>（HTTPモック制御）"]
+
+Backend["Backend API<br>（契約対象）"]
+
+Spec --> Fixture
+Fixture --> APIHelper
+APIHelper --> MSW
+APIHelper --> Assert
+APIHelper --> Schema
+MSW --> Backend
+```
 
 ---
 
@@ -73,26 +96,26 @@ MSWはAPIテストにおけるMock制御レイヤーとして動作します。
 ```mermaid
 flowchart TD
 
-Spec["Spec層<br>（APIテストケース）"]
+Test["Spec Test"]
 
-Fixture["Fixture層<br>（業務APIインターフェース）"]
+Execute["API Helper実行"]
 
-APIHelper["apiHelper層<br>（HTTP実行統一レイヤー）"]
+Request["HTTP Request"]
 
-Assert["Assertion層<br>（レスポンス検証）"]
+MSW["MSW Mock Layer"]
 
-Schema["Schema層<br>（型・構造定義）"]
+Response["Response"]
 
-MSW["MSW Mock Layer<br>（HTTPモック制御）"]
+Assert["Assertion"]
 
-Backend["Backend API<br>（契約対象）"]
+Schema["Schema Validation"]
 
-Spec --> Fixture
-Fixture --> APIHelper
-APIHelper --> MSW
-APIHelper --> Assert
-APIHelper --> Schema
-MSW --> Backend
+Test --> Execute
+Execute --> Request
+Request --> MSW
+MSW --> Response
+Response --> Assert
+Response --> Schema
 ```
 
 ---
@@ -109,6 +132,8 @@ MSW --> Backend
 - Cart API
 - Checkout API
 - Logout API
+
+※本構成はテスト専用環境（ReqRes / MSW）を前提とした設計であり、本番API構成とは異なります。
 
 ---
 
