@@ -1,3 +1,4 @@
+
 # MSW（Mock Service Worker）構成設計
 
 ## ■概要
@@ -6,18 +7,18 @@
 MSW（Mock Service Worker）を利用しています。
 
 MSWは実APIの代替レイヤーとして動作し、  
-UIテストおよびAPIテストの両方で共通のレスポンス制御を実現します。
+UIテストおよびAPIテストの両方でHTTP通信を制御するモックレイヤーです。
 
 ---
 
 ## ■MSWの役割
 
-MSWはテスト実行環境におけるモック制御レイヤーとして機能します。
+MSWはテスト実行環境におけるHTTPモック制御レイヤーとして機能します。
 
 主な目的：
 
 - 外部API依存の排除
-- APIレスポンスの完全制御
+- HTTPレスポンスの完全制御
 - CI環境での安定化
 - テスト間の独立性確保
 - エッジケース再現性の向上
@@ -26,22 +27,35 @@ MSWはテスト実行環境におけるモック制御レイヤーとして機�
 
 ## ■アーキテクチャ位置
 
-MSWは以下の位置に存在する「Mock Layer」です：
-
-- MSWテストフロー図（Test → Server → Handler → Response）
+MSWは「HTTP通信を横取りするMock Layer」として動作します。
 
 ```mermaid
 flowchart TD
 
+%% =========================
+%% Server Layer
+%% =========================
 Server["MSW Server"]
-Index["handlers/index.ts"]
+
+%% =========================
+%% Handler Index
+%% =========================
+Index["handlers/index（統合管理）"]
+
+%% =========================
+%% Individual Handlers
+%% =========================
 Login["loginHandlers"]
 User["userHandlers"]
 Cart["cartHandlers"]
 Checkout["checkoutHandlers"]
 Logout["logoutHandlers"]
 
+%% =========================
+%% Flow
+%% =========================
 Server --> Index
+
 Index --> Login
 Index --> User
 Index --> Cart
@@ -53,25 +67,27 @@ Index --> Logout
 
 ## ■テストとの関係
 
-MSWはテスト実行時に以下のフローで動作します：
+MSWはテスト実行時にHTTPリクエストを横取りし、レスポンスを制御します。
+
+基本フロー：
 
 - server.listen()
 - request intercept
-- response生成
+- mock response生成
 - server.resetHandlers()
 - server.close()
 
 ```mermaid
 flowchart TD
 
-Test["Spec Test"]
-Execute["API Helper実行"]
-Request["HTTP Request"]
-MSW["MSW Mock Layer"]
-Response["Response"]
-Assert["Assertion"]
+Test["Test"]
+Listen["server.listen()"]
+Intercept["request intercept"]
+Mock["mock response"]
+Reset["server.resetHandlers()"]
+Close["server.close()"]
 
-Test --> Execute --> Request --> MSW --> Response --> Assert
+Test --> Listen --> Intercept --> Mock --> Reset --> Close
 ```
 
 ---
@@ -118,9 +134,7 @@ APIごとに責務分離されたhandlerで構成されています。
 
 ## ■handler統合構造
 
-全handlerはindex.tsで統合管理されます。
-
-- handlers/index.ts（統合構造）
+全handlerはindexで統合管理されます。
 
 ```ts
 export const handlers = [
@@ -135,10 +149,6 @@ export const handlers = [
 ---
 
 ## ■server構成
-
-MSW serverはsetupServerで構築されています。
-
-- server.ts（server定義）
 
 ```ts
 import { setupServer } from 'msw/node';
@@ -162,49 +172,16 @@ export const server = setupServer(
 
 ## ■ライフサイクル
 
-MSWはPlaywrightのテストライフサイクルと統合されており、  
-各テスト実行フェーズごとに以下の流れで制御されます。
+MSWはPlaywrightのテストライフサイクルと統合されています。
 
----
-
-### ■実行フロー
+実行フロー：
 
 - テスト開始時：server.listen()
-- テスト実行中：handler intercept（リクエスト補足）
+- テスト中：request intercept
 - テスト終了後：server.resetHandlers()
-- 全テスト終了時：server.close()
+- 全体終了：server.close()
 
-```mermaid
-flowchart TD
-
-TestStart["テスト開始"]
-Listen["server.listen()"]
-Execute["テスト実行"]
-Intercept["MSW intercept"]
-Reset["server.resetHandlers()"]
-Close["server.close()"]
-
-TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
-```
-
----
-
-### ■設計意図
-
-このライフサイクル制御により以下を実現しています：
-
-- テスト間の状態汚染防止
-- handler状態の初期化保証
-- CI環境での安定した再現性
-- 未定義APIの影響排除（onUnhandledRequest制御）
-
----
-
-### ■実装場所
-
-ライフサイクル制御は以下のファイルに集約されています：
-
-- tests/setup/msw.setup.ts
+👉 ここにMSWライフサイクル図を挿入
 
 ---
 
@@ -213,19 +190,19 @@ TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
 本構成は以下を目的としています：
 
 - 外部API依存の完全排除
-- APIレスポンスの完全制御
+- HTTPレスポンス制御の統一
 - CI環境での安定性確保
 - テスト間の独立性保証
-- ハンドラー単位の責務分離
+- handler単位の責務分離
 
 ---
 
 ## ■特徴
 
-- Node / Playwright / CI 共通mock
+- Node / Playwright / CI共通のMock基盤
 - API単位のhandler分離
 - HTTPステータス制御可能
-- 実APIに近いmock再現性
+- 実APIに近い挙動再現
 - 段階的導入可能（bypass対応）
 
 ---
@@ -234,4 +211,4 @@ TestStart --> Listen --> Execute --> Intercept --> Reset --> Close
 
 - UIテストとAPIテストの両方から利用可能
 - MSWはテスト補助層であり本番APIではない
-- 実APIと同じインターフェース設計を維持
+- 実APIと同じインターフェース設計思想を維持
