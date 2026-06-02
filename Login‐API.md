@@ -103,18 +103,22 @@ UI状態や画面遷移は扱いません。
 
 ---
 
-### ■ Helper設計
+### ■ Helper / Fixture設計
 
-API実行処理はhelperへ分離しています。
+API実行処理は以下の2層構造で管理されています。
 
-主な責務：
+#### ■ apiHelper
+- HTTPリクエスト実行層
+- endpoint統一
+- request.post / get / delete のラップ処理
+- ビジネスロジックは持たない
 
-- request処理共通化
-- API実行補助
-- レスポンス取得共通化
+#### ■ Fixture
+- Login / Cart / Checkout / Logout の業務APIインターフェース
+- テストコードからHTTP詳細を完全排除
+- API利用を統一インターフェース化
 
-今後Fixture導入により、
-request/context管理はFixture層へ段階的に移行予定です。
+今後もFixtureを中心としたAPI実行構造を採用します。
 
 ---
 
@@ -126,6 +130,8 @@ request/context管理はFixture層へ段階的に移行予定です。
 - バリデーション管理
 - レスポンス契約管理
 - レスポンス整合性維持
+
+※ schemaはutils層で統一管理されています（apiHelper / Fixtureとは分離）
 
 ---
 
