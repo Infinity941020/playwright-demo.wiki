@@ -37,17 +37,26 @@ UIテストとは独立し、HTTPレベルでの契約テストを目的とし�
 - MSWによるモック化で外部依存排除
 - HTTPレスポンス検証に特化
 - ビジネスロジックは扱わない
+- Fixture / apiHelper による責務分離設計
 
 ---
 
 ## ■ テストレイヤー構造
 
-APIテストは以下構造で設計されています。
+APIテストは以下のレイヤー構造で設計されています。
 
-- Spec層：テストシナリオ
-- Helper層：補助処理
-- MSW層：モック制御
-- Schema層：レスポンス検証
+Test（Spec層）
+↓
+Fixture（業務APIインターフェース層）
+↓
+apiHelper（HTTP実行層）
+↓
+MSW / ReqRes（API実体層）
+
+- Spec層：テストシナリオ（業務検証）
+- Fixture層：Login / Cart / Checkout / Logout の業務API提供
+- apiHelper層：HTTPリクエスト実行の統一レイヤー
+- MSW / ReqRes：API実体（Mock / 外部API）
 
 ---
 
