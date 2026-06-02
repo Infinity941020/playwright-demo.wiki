@@ -1,8 +1,18 @@
 # APIテスト仕様まとめ（E2Eテスト設計）
 
-本WikiはECサイト（SauceDemo）におけるAPIテスト仕様をまとめたものです。
+本WikiはECサイト（SauceDemo）におけるAPIテスト仕様の全体設計をまとめたものです。
 
-UIテストとは独立し、HTTPレベルでの契約テストを目的としています。
+本プロジェクトにおけるAPIテストは、UI E2Eテストとは完全に分離されており、  
+HTTP契約（Contract）の検証を目的としたテストレイヤーとして設計されています。
+
+---
+
+## ■ APIテストの位置づけ
+
+APIテストはUIテストの代替ではなく、補助検証レイヤーとして機能します。
+
+- UI：ユーザー操作・画面状態の検証
+- API：HTTP契約・レスポンス構造の検証
 
 ---
 
@@ -17,113 +27,113 @@ UIテストとは独立し、HTTPレベルでの契約テストを目的とし�
 
 ---
 
-## ■ API共通設計
+## ■ API設計レイヤー
 
-### ■ API設計 / テスト思想
-
-- [[API Testing（補助検証レイヤー）]]
-
----
-
-### ■ Mock / MSW設計
-
-- [[MSW（Mock Service Worker）構成設計]]
-
----
-
-## ■ APIテストの設計思想
-
-- UIテストとは完全分離
-- MSWによるモック化で外部依存排除
-- HTTPレスポンス検証に特化
-- ビジネスロジックは扱わない
-- Fixture / apiHelper による責務分離設計
-
----
-
-## ■ テストレイヤー構造
-
-APIテストは以下のレイヤー構造で設計されています。
-
-Test（Spec層）
-↓
-Fixture（業務APIインターフェース層）
-↓
-apiHelper（HTTP実行層）
-↓
-MSW / ReqRes（API実体層）
+本APIテストは以下の責務分離構造で構成されています。
 
 - Spec層：テストシナリオ（業務検証）
-- Fixture層：Login / Cart / Checkout / Logout の業務API提供
+- Fixture層：業務APIインターフェース（Login / Cart / Checkout / Logout）
 - apiHelper層：HTTPリクエスト実行の統一レイヤー
-- MSW / ReqRes：API実体（Mock / 外部API）
+- MSW / ReqRes層：API実体（Mock / 外部API）
+- Schema層：レスポンス型・構造定義
 
 ---
 
-### ■ アーキテクチャ図（全体構造）
+## ■ APIテスト全体アーキテクチャ
 
-以下はAPIテスト全体の構造図です。
+👉 **ここにAPI全体アーキテクチャ図を挿入する**
+
+---
+
+## ■ APIテスト設計思想
+
+本APIテストは以下の設計思想に基づいています。
+
+- UIテストと完全分離
+- HTTP契約検証に特化
+- ビジネスロジックは扱わない
+- MSWによる外部依存排除
+- CI環境でも同一結果を保証する構成
+
+---
+
+## ■ MSWとの関係
+
+MSWはAPIテストにおけるMock制御レイヤーとして動作します。
+
+- リクエストのインターセプト
+- 成功・失敗・異常系レスポンス制御
+- CI環境での安定化
+- 外部API依存の排除
+
+---
+
+## ■ MSWとの構造関係
 
 ```mermaid
 flowchart TD
 
-%% =========================
-%% Spec Layer
-%% =========================
 Spec["Spec層<br>（APIテストケース）"]
 
-%% =========================
-%% API Layer
-%% =========================
-APIHelper["API Layer<br>（apiHelper / execute関数）"]
+Fixture["Fixture層<br>（業務APIインターフェース）"]
 
-%% =========================
-%% Assertion Layer
-%% =========================
-Assert["Assertion Layer<br>（レスポンス検証）"]
+APIHelper["apiHelper層<br>（HTTP実行統一レイヤー）"]
 
-%% =========================
-%% Schema Layer
-%% =========================
-Schema["Schema Layer<br>（型・構造定義）"]
+Assert["Assertion層<br>（レスポンス検証）"]
 
-%% =========================
-%% MSW Layer
-%% =========================
+Schema["Schema層<br>（型・構造定義）"]
+
 MSW["MSW Mock Layer<br>（HTTPモック制御）"]
 
-%% =========================
-%% Backend
-%% =========================
 Backend["Backend API<br>（契約対象）"]
 
-%% =========================
-%% Flow
-%% =========================
-Spec --> APIHelper
+Spec --> Fixture
+Fixture --> APIHelper
+APIHelper --> MSW
 APIHelper --> Assert
 APIHelper --> Schema
-APIHelper --> MSW
 MSW --> Backend
-
-%% =========================
-%% Notes
-%% =========================
-Note1["UIは含まない（完全分離）"]
-Spec -.-> Note1
 ```
+
+---
+
+## ■ API共通設計
+
+本プロジェクトのAPIは以下の2系統で構成されています。
+
+### ■ 外部API（ReqRes）
+- Login API
+- User API
+
+### ■ Mock API（MSW）
+- Cart API
+- Checkout API
+- Logout API
+
+---
+
+## ■ テスト観点
+
+APIテストでは以下を検証対象とします。
+
+- HTTP status code
+- response body構造
+- success / errorフォーマット
+- 必須フィールドの存在
+- schema整合性
 
 ---
 
 ## ■ 設計ルール
 
-- APIとUIの責務を混同しない
-- MSWで外部通信を完全制御
-- テストは状態ではなくレスポンスを検証
-- Spec層はロジックを持たない
+- UIとAPIの責務を混同しない
+- Spec層にロジックを持たせない
+- API実行はFixture or apiHelperに集約する
+- MSWで外部通信を完全制御する
+- レスポンスベースで検証を行う
 
 ---
 
 ## ■ 補足
 
-本APIテストはMSWを活用した完全モック構成で実装されています。
+本APIテスト構成はMSWを活用した完全モック設計を前提としています。
