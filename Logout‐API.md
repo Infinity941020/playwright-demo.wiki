@@ -116,6 +116,8 @@ Logout APIはMSWにより完全Mock化されています。
 - msw.setup.ts
   - lifecycle制御
 
+MSWは認証状態（未認証・正常・不正リクエスト）を制御し、セキュリティ観点の再現性を担保しています。
+
 ---
 
 ## ■ 設計思想
@@ -129,16 +131,23 @@ Logout APIはMSWにより完全Mock化されています。
 
 ---
 
-### ■ Helper設計
+### ■ Helper / Fixture設計
 
-request処理はhelperへ分離しています。
+Logout APIは以下の2層構造で管理されています。
 
-目的：
+#### ■ apiHelper
+- HTTPリクエスト実行層
+- POST /api/logout の実行制御
+- Authorization header付与対応
+- 低レイヤ通信処理の統一
 
-- API処理共通化
-- request生成共通化
-- テスト簡略化
-- 再利用性向上
+#### ■ Fixture
+- Logoutの業務インターフェース層
+- ログアウト処理の抽象化
+- 認証状態を意識したAPI操作
+- テストコードからHTTP詳細を排除
+
+Logout APIは「認証状態の終了操作」としてFixture経由で扱います。
 
 ---
 
