@@ -35,7 +35,7 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 - Fixture層：業務フロー用APIインターフェース（テスト用抽象化レイヤー）
 - apiHelper層：HTTPリクエスト実行の統一レイヤー
 - MSW / ReqRes層：API実体（Mock / 外部API）
-- Schema層：レスポンス型・構造定義
+- Schema層：レスポンス型定義およびAPI契約検証レイヤー
 
 ---
 
