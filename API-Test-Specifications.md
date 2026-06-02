@@ -60,6 +60,61 @@ MSW / ReqRes（API実体層）
 
 ---
 
+### ■ アーキテクチャ図（全体構造）
+
+以下はAPIテスト全体の構造図です。
+
+```mermaid
+flowchart TD
+
+%% =========================
+%% Spec Layer
+%% =========================
+Spec["Spec層<br>（APIテストケース）"]
+
+%% =========================
+%% API Layer
+%% =========================
+APIHelper["API Layer<br>（apiHelper / execute関数）"]
+
+%% =========================
+%% Assertion Layer
+%% =========================
+Assert["Assertion Layer<br>（レスポンス検証）"]
+
+%% =========================
+%% Schema Layer
+%% =========================
+Schema["Schema Layer<br>（型・構造定義）"]
+
+%% =========================
+%% MSW Layer
+%% =========================
+MSW["MSW Mock Layer<br>（HTTPモック制御）"]
+
+%% =========================
+%% Backend
+%% =========================
+Backend["Backend API<br>（契約対象）"]
+
+%% =========================
+%% Flow
+%% =========================
+Spec --> APIHelper
+APIHelper --> Assert
+APIHelper --> Schema
+APIHelper --> MSW
+MSW --> Backend
+
+%% =========================
+%% Notes
+%% =========================
+Note1["UIは含まない（完全分離）"]
+Spec -.-> Note1
+```
+
+---
+
 ## ■ 設計ルール
 
 - APIとUIの責務を混同しない
