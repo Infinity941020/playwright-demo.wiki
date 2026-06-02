@@ -143,6 +143,8 @@ Cart APIはMSWにより完全Mock化されています。
 - msw.setup.ts
   - lifecycle制御
 
+MSWはCart状態の初期化・追加・削除を制御し、状態ベーステストの再現性を担保しています。
+
 ---
 
 ## ■ 設計思想
@@ -156,15 +158,24 @@ Cart APIはMSWにより完全Mock化されています。
 
 ---
 
-### ■ Helper設計
+### ■ Helper / Fixture設計
 
-request処理はhelperへ分離しています。
+Cart APIは以下の2層構造で実行されています。
 
-目的：
+#### ■ apiHelper
+- HTTPリクエスト実行層
+- endpoint統一（cart/add / cart/get / cart/delete）
+- request処理の共通化
+- MSW / ReqRes差異吸収
 
-- API処理共通化
-- テスト簡略化
-- 再利用性向上
+#### ■ Fixture
+- Cart APIの業務インターフェース層
+- add / get / delete の操作抽象化
+- テストコードからHTTP詳細を完全排除
+- 状態操作（業務単位）として提供
+
+Cart APIは「状態管理API」であるため、
+Fixture層で業務単位の操作として扱う設計になっています。
 
 ---
 
