@@ -110,6 +110,8 @@ handler単位で責務分離しています。
 - checkoutHandlers.ts
 - logoutHandlers.ts
 
+MSWはCIの中核ではなく、API通信の再現性を担保するMockレイヤーとして機能する
+
 ---
 
 ## ■ CI設計
