@@ -27,37 +27,56 @@ CIはテスト実行基盤であると同時に、
 
 ---
 
-### ■ テストアーキテクチャ
+### ■ テストアーキテクチャ関連設計
+
+本プロジェクトでは、UIテスト・APIテスト・Mock環境を責務分離し、
+CI環境上で統合実行するアーキテクチャを採用しています。
+
+UIは Spec / Flow / Page Object / Fixture、
+APIは Spec / Helper / Assertion / Schema に分離され、
+MSWを介して安定したテスト実行を実現しています。
 
 ```mermaid
 flowchart TD
 
-UI["UI E2E Tests（Playwright）"]
-API["API Tests（Contract Validation）"]
+CI["GitHub Actions"]
 
-Fixture["Fixture Layer（業務API抽象化）"]
-Helper["API Helper Layer（HTTP実行統一）"]
+subgraph UI["UI Layer"]
+Spec["Spec"]
+Flow["Flow"]
+Page["Page Object"]
+Browser["Browser（UI）"]
 
-Assert["Assertion Layer（検証）"]
-Schema["Schema Layer（型・構造定義）"]
+Spec --> Flow
+Flow --> Page
+Page --> Browser
+end
 
-MSW["MSW Mock Layer（HTTP制御）"]
-BE["Backend API（ReqRes / Mock / Local）"]
+subgraph API["API Layer"]
+ApiSpec["API Spec"]
+Helper["API Helper"]
+Assert["Assertion"]
+Schema["Schema"]
 
-CI["CI（GitHub Actions）"]
-
-UI --> CI
-API --> CI
-
-CI --> Fixture
-CI --> Helper
-
-Helper --> MSW
-MSW --> BE
-
+ApiSpec --> Helper
 Helper --> Assert
 Helper --> Schema
+end
+
+Fixture["Fixture Layer"]
+MSW["MSW Mock Layer"]
+Backend["Backend API"]
+
+CI --> Fixture
+
+Fixture --> Spec
+CI --> ApiSpec
+
+Helper --> MSW
+MSW --> Backend
 ```
+
+各レイヤーの詳細設計については以下ページを参照してください。
 
 - [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 - [[Flow Layer設計]]
@@ -77,25 +96,6 @@ Helper --> Schema
 ### ■ テスト実装戦略
 
 - [[Data‐driven testing設計]]
-
----
-
-## ■ テストアーキテクチャ
-
-本プロジェクトのテスト構造はCI実行時に以下の順で統合的に動作します。
-
-Spec → Flow → Fixture → API Helper → MSW → Backend
-
-この構造により、UI・API・Mockが分離されつつも
-CI環境上で一貫した実行フローを保証しています。
-
-- Spec層（業務シナリオ）
-- Flow層（業務フロー）
-- Page Object層（UI操作）
-- Fixture層（前処理共通化）
-- Helper層（API補助処理）
-- Assertion層（検証責務）
-- Schema層（レスポンス構造管理）
 
 ---
 
