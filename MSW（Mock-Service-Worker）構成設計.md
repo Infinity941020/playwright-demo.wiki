@@ -102,16 +102,6 @@ export const handlers = [
 
 全handlerはindexで統合管理されます。
 
-```ts
-export const handlers = [
-  ...loginHandlers,
-  ...userHandlers,
-  ...cartHandlers,
-  ...checkoutHandlers,
-  ...logoutHandlers
-];
-```
-
 ---
 
 ## ■server構成
@@ -136,6 +126,9 @@ export const server = setupServer(
 );
 ```
 
+MSWサーバーは各handlerを統合し、
+テスト実行時のHTTP通信をインターセプトする制御基盤として動作します。
+
 ---
 
 ## ■ライフサイクル
@@ -157,7 +150,7 @@ Listen["server.listen()"]
 
 Req["HTTPリクエスト（テスト中に複数回発生） / HTTP requests (multiple during test)"]
 Intercept["インターセプト / Intercept"]
-Handler["ハンドラー実行 / Handler processing"]
+Handler["ハンドラー実行 / Handler execution"]
 Response["レスポンス返却 / Response return"]
 
 Reset["server.resetHandlers（テスト単位 / per test）"]
@@ -170,6 +163,15 @@ Response --> Req
 Listen --> Reset
 Reset --> Close
 ```
+
+MSWはテスト実行時のHTTP通信を制御するライフサイクルを持ち、
+各フェーズは以下の役割で動作します。
+
+- listen：テスト開始時にインターセプトを開始
+- intercept：テスト中のHTTP通信を捕捉
+- handler：リクエストに対するモック処理
+- resetHandlers：テスト単位で状態リセット
+- close：全体テスト終了時にクローズ処理
 
 ---
 
