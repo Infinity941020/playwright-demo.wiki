@@ -9,11 +9,17 @@ API単体としての入出力の正しさを保証します。
 
 ---
 
-## ■ 設計方針
-- UIテストとは完全分離
-- HTTP契約（request / response）検証
-- MSWによるリクエスト制御を利用
-- Backend依存を排除した安定実行
+## ■設計思想
+
+MSWはHTTP通信をインターセプトし、
+テスト実行時の外部依存を排除するモックレイヤーとして動作します。
+
+これにより以下を実現しています：
+
+- UIテストとAPIテストの完全分離
+- HTTP契約（request / response）の安定検証
+- MSWによるリクエスト制御の一元化
+- Backend依存を排除した安定したテスト実行
 
 ---
 
@@ -25,11 +31,16 @@ flowchart TD
 UI["UI E2E Test（Browser）"]
 API["API Test Layer"]
 
-MSW["MSW Mock Layer"]
+Client["HTTP Client（fetch / request）"]
+
+MSW["MSW Mock Layer（Interceptor）"]
 BE["Backend API（Contract Target）"]
 
-UI --> BE
-API --> MSW --> BE
+UI --> Client
+API --> Client
+
+Client --> MSW
+MSW --> BE
 ```
 
 ---
@@ -43,8 +54,8 @@ API --> MSW --> BE
 ---
 
 ## ■ UIとの関係
-UIは「操作と状態遷移」を検証し、
-APIは「HTTP契約とレスポンス仕様」を検証します。
+UIテストはE2E観点でユーザー操作を再現し、
+APIテストはHTTP契約の正しさを検証します。
 
 両者はテスト対象が異なり、
 UIはE2E視点、APIは契約保証視点として分離されています。
