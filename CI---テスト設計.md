@@ -28,7 +28,7 @@ CIはテスト実行基盤であると同時に、
 - [[MSW（Mock Service Worker）構成設計]]
 
 ### ■ テスト実装戦略
-- [[Data-driven testing設計]]
+- [[Data‐driven testing設計]]
 
 ---
 
