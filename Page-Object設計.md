@@ -44,7 +44,7 @@ Page Objectは以下責務を持ちます。
 
 ## ■構成
 
-本プロジェクトでは以下Pageを実装しています。
+本プロジェクトでは以下Pageおよび共通Componentを実装しています。
 
 - LoginPage
 - InventoryPage
