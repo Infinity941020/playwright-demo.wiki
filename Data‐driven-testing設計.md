@@ -23,10 +23,10 @@ Data-driven testingを採用しています。
 
 主にCheckout系テストで利用しています。
 
-- checkout-success.spec.ts
-- checkout-failure.spec.ts
-- checkout-cancel.spec.ts
-- checkoutData.ts
+- checkout-success
+- checkout-failure
+- checkout-cancel
+- checkoutData.ts（入力データ管理）
 
 ---
 
@@ -45,10 +45,9 @@ flowchart TD
 Data["checkoutData.ts"]
 Cases["テストケース配列"]
 Loop["for ... of"]
-Spec["Spec生成"]
+Spec["Spec（テスト実行）"]
 
-Data --> Cases --> Loop --> Spec
-```
+Data --> Cases --> Loop --> Spec```
 
 ---
 
@@ -123,7 +122,7 @@ Data-driven testingにより、
 ## ■設計思想
 
 - テストロジックとデータを分離
-- Spec層へ固定値を持ち込まない
+- Spec層からテスト入力データを排除
 - 繰り返しコードを最小化
 - ケース増加時の修正影響を局所化
 - 業務パターン単位で管理
