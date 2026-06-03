@@ -15,7 +15,7 @@ subgraph Spec層["Spec層（業務シナリオ層）"]
 A[Test Case]
 end
 
-subgraph Flow層["Flow層（業務API層）"]
+subgraph Flow層["Flow層（業務フロー層）"]
 B[LoginFlow]
 C[CartFlow]
 D[CheckoutFlow]
@@ -111,7 +111,7 @@ Spec → Flow → Page Object の順で依存関係を構成しています。
 flowchart LR
 
 Spec["Spec層：業務シナリオ層"]
-Flow["Flow層：業務API層（UI隠蔽）"]
+Flow["Flow層：業務フロー層（UI隠蔽）"]
 Page["Page層：UI操作層"]
 
 Spec --> Flow --> Page
@@ -178,6 +178,12 @@ Spec → Flow → Page Object
 - テストの初期状態統一
 - 実行速度の最適化
 - 重複処理の排除
+
+FixtureはSpec層の実行前に認証状態や共通前処理を提供します。
+
+本プロジェクトでは loginFixture.ts を利用し、
+loggedPage を各テストへ提供することで、
+ログイン処理をテストコードから分離しています。
 
 ---
 
