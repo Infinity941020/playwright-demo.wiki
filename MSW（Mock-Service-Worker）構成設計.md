@@ -152,20 +152,21 @@ MSWはテスト実行時のHTTP通信を制御します。
 ```mermaid
 flowchart TD
 
-Start["Test Start"]
+Start["テスト開始 / Test Start"]
 Listen["server.listen()"]
 
-Req["HTTP Request 발생（複数回ループ）"]
-Intercept["Intercept"]
-Handler["Handler実行"]
-Response["Response返却"]
+Req["HTTPリクエスト（テスト中に複数回発生） / HTTP requests (multiple during test)"]
+Intercept["インターセプト / Intercept"]
+Handler["ハンドラー実行 / Handler processing"]
+Response["レスポンス返却 / Response return"]
 
-Reset["server.resetHandlers()（テスト単位）"]
-Close["server.close()（全体終了）"]
+Reset["server.resetHandlers（テスト単位 / per test）"]
+Close["server.close（全体終了 / after all tests）"]
 
 Start --> Listen --> Req
 Req --> Intercept --> Handler --> Response
 Response --> Req
+
 Listen --> Reset
 Reset --> Close
 ```
