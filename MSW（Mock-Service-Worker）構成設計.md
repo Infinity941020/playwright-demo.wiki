@@ -1,4 +1,3 @@
-
 # MSW（Mock Service Worker）構成設計
 
 ## ■概要
@@ -18,16 +17,16 @@ MSWはテスト実行環境におけるHTTPモック制御レイヤーとして�
 主な目的：
 
 - 外部API依存の排除
-- HTTPレスポンスの完全制御
-- CI環境での安定化
-- テスト間の独立性確保
-- エッジケース再現性の向上
+- HTTPレスポンスの制御
+- テストデータの安定化
+- エラー系レスポンスの再現
 
 ---
 
 ## ■アーキテクチャ位置
 
-MSWは「HTTP通信を横取りするMock Layer」として動作します。
+MSWはHTTP通信をインターセプトし、
+テスト実行時のレスポンスを制御するMockレイヤーとして動作します。
 
 ```mermaid
 flowchart TD
@@ -61,33 +60,6 @@ Index --> User
 Index --> Cart
 Index --> Checkout
 Index --> Logout
-```
-
----
-
-## ■テストとの関係
-
-MSWはテスト実行時にHTTPリクエストを横取りし、レスポンスを制御します。
-
-基本フロー：
-
-- server.listen()
-- request intercept
-- mock response生成
-- server.resetHandlers()
-- server.close()
-
-```mermaid
-flowchart TD
-
-Test["Test"]
-Listen["server.listen()"]
-Intercept["request intercept"]
-Mock["mock response"]
-Reset["server.resetHandlers()"]
-Close["server.close()"]
-
-Test --> Listen --> Intercept --> Mock --> Reset --> Close
 ```
 
 ---
@@ -181,7 +153,20 @@ MSWはPlaywrightのテストライフサイクルと統合されています。
 - テスト終了後：server.resetHandlers()
 - 全体終了：server.close()
 
-👉 ここにMSWライフサイクル図を挿入
+```mermaid
+flowchart TD
+
+Test["Test Start"]
+
+Listen["server.listen()"]
+Intercept["HTTP Request Intercept"]
+Handler["MSW Handler Processing"]
+Response["Mock Response Return"]
+Reset["server.resetHandlers()"]
+Close["server.close()"]
+
+Test --> Listen --> Intercept --> Handler --> Response --> Reset --> Close
+```
 
 ---
 
