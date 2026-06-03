@@ -141,7 +141,7 @@ export class LoginFlow {
 
 ---
 
-## ■ Flow Layer採用理由
+## ■Flow Layer採用理由
 
 Flow Layerを導入することで、
 Spec層は業務シナリオの記述に集中できます。
@@ -187,8 +187,10 @@ Scenario --> Flow --> UI
 
 ## ■補足
 
-Flow Layerは
-「業務フロー層」として機能します。
+Flow Layerは、
+Spec層とPage Object層の橋渡しを行う
+業務フロー層として機能します。
 
-Spec層からは業務シナリオとして利用され、
-UI実装詳細はFlow内部へ閉じ込めています。
+本プロジェクトでは、
+UI操作を直接テストへ記述せず、
+業務シナリオ単位で再利用可能なフローとして管理しています。
