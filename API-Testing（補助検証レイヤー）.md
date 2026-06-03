@@ -1,14 +1,19 @@
 ## ■ API Testing（補助検証レイヤー）
 
 ## ■ 概要
-UIとは別にHTTP契約を検証するレイヤー
+UIテストとは独立して、
+HTTPレイヤーの契約およびレスポンス仕様を検証するためのテストレイヤーです。
+
+UIの操作検証ではなく、
+API単体としての入出力の正しさを保証します。
 
 ---
 
 ## ■ 設計方針
-- UIと完全分離
-- HTTP契約検証
-- MSW前提の安定構成
+- UIテストとは完全分離
+- HTTP契約（request / response）検証
+- MSWによるリクエスト制御を利用
+- Backend依存を排除した安定実行
 
 ---
 
@@ -18,11 +23,11 @@ UIとは別にHTTP契約を検証するレイヤー
 flowchart TD
 
 UI["UI E2E Test"]
-API["API Test"]
+API["API Test Layer"]
 MSW["MSW Mock Layer"]
 BE["Backend API（Contract Target）"]
 
-UI --> BE
+UI --> MSW
 API --> MSW --> BE
 ```
 
@@ -37,5 +42,8 @@ API --> MSW --> BE
 ---
 
 ## ■ UIとの関係
-UIは操作検証
-APIは契約検証
+UIは「操作と状態遷移」を検証し、
+APIは「HTTP契約とレスポンス仕様」を検証します。
+
+両者はテスト対象が異なり、
+UIはE2E視点、APIは契約保証視点として分離されています。
