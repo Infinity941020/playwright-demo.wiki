@@ -1,18 +1,16 @@
-# MSW（Mock Service Worker）構成設計
-
 ## ■概要
 
-本プロジェクトでは、APIテストの安定化および外部依存排除のために  
+本プロジェクトでは、HTTP通信の制御および外部依存排除のために
 MSW（Mock Service Worker）を利用しています。
 
-MSWは実APIの代替レイヤーとして動作し、  
-UIテストおよびAPIテストの両方でHTTP通信を制御するモックレイヤーです。
+MSWは実APIの代替として動作し、
+テスト実行時のHTTP通信をインターセプトするモックレイヤーです。
 
 ---
 
 ## ■MSWの役割
 
-MSWはテスト実行環境におけるHTTPモック制御レイヤーとして機能します。
+MSWはHTTP通信制御のためのインターセプトレイヤーとして機能します。
 
 主な目的：
 
@@ -26,35 +24,21 @@ MSWはテスト実行環境におけるHTTPモック制御レイヤーとして�
 ## ■アーキテクチャ位置
 
 MSWはHTTP通信をインターセプトし、
-テスト実行時のレスポンスを制御するMockレイヤーとして動作します。
+リクエストに対してモックレスポンスを返す制御レイヤーとして動作します。
 
 ```mermaid
 flowchart TD
 
-%% =========================
-%% Server Layer
-%% =========================
 Server["MSW Server"]
-
-%% =========================
-%% Handler Index
-%% =========================
 Index["handlers/index（統合管理）"]
 
-%% =========================
-%% Individual Handlers
-%% =========================
 Login["loginHandlers"]
 User["userHandlers"]
 Cart["cartHandlers"]
 Checkout["checkoutHandlers"]
 Logout["logoutHandlers"]
 
-%% =========================
-%% Flow
-%% =========================
 Server --> Index
-
 Index --> Login
 Index --> User
 Index --> Cart
@@ -67,6 +51,16 @@ Index --> Logout
 ## ■handler構成
 
 APIごとに責務分離されたhandlerで構成されています。
+
+```ts
+export const handlers = [
+  ...loginHandlers,
+  ...userHandlers,
+  ...cartHandlers,
+  ...checkoutHandlers,
+  ...logoutHandlers
+];
+```
 
 ### ■loginHandlers
 - POST /api/login
@@ -122,6 +116,8 @@ export const handlers = [
 
 ## ■server構成
 
+MSWのサーバーは各handlerを統合して構成されています。
+
 ```ts
 import { setupServer } from 'msw/node';
 
@@ -144,28 +140,34 @@ export const server = setupServer(
 
 ## ■ライフサイクル
 
-MSWはPlaywrightのテストライフサイクルと統合されています。
+MSWはテスト実行時のHTTP通信を制御します。
 
 実行フロー：
 
-- テスト開始時：server.listen()
-- テスト中：request intercept
-- テスト終了後：server.resetHandlers()
-- 全体終了：server.close()
+- テスト開始時にインターセプトを開始
+- テスト中にHTTPリクエストを制御
+- テスト終了後にハンドラーをリセット
+- 全体終了時にクローズ処理
 
 ```mermaid
 flowchart TD
 
-Test["Test Start"]
-
+Start["Test Start"]
 Listen["server.listen()"]
-Intercept["HTTP Request Intercept"]
-Handler["MSW Handler Processing"]
-Response["Mock Response Return"]
-Reset["server.resetHandlers()"]
-Close["server.close()"]
 
-Test --> Listen --> Intercept --> Handler --> Response --> Reset --> Close
+Req["HTTP Request 발생（複数回ループ）"]
+Intercept["Intercept"]
+Handler["Handler実行"]
+Response["Response返却"]
+
+Reset["server.resetHandlers()（テスト単位）"]
+Close["server.close()（全体終了）"]
+
+Start --> Listen --> Req
+Req --> Intercept --> Handler --> Response
+Response --> Req
+Listen --> Reset
+Reset --> Close
 ```
 
 ---
@@ -174,9 +176,9 @@ Test --> Listen --> Intercept --> Handler --> Response --> Reset --> Close
 
 本構成は以下を目的としています：
 
-- 外部API依存の完全排除
+- 外部HTTP依存の排除
 - HTTPレスポンス制御の統一
-- CI環境での安定性確保
+- テスト実行の安定化
 - テスト間の独立性保証
 - handler単位の責務分離
 
@@ -188,12 +190,12 @@ Test --> Listen --> Intercept --> Handler --> Response --> Reset --> Close
 - API単位のhandler分離
 - HTTPステータス制御可能
 - 実APIに近い挙動再現
-- 段階的導入可能（bypass対応）
+- 段階的導入可能
 
 ---
 
 ## ■補足
 
-- UIテストとAPIテストの両方から利用可能
-- MSWはテスト補助層であり本番APIではない
+- MSWはHTTP通信制御のためのモックレイヤー
+- 本番APIではない
 - 実APIと同じインターフェース設計思想を維持
