@@ -27,65 +27,6 @@ CIはテスト実行基盤であると同時に、
 
 ---
 
-### ■ テストアーキテクチャ関連設計
-
-本プロジェクトでは、UIテスト・APIテスト・Mock環境を責務分離し、
-CI環境上で統合実行するアーキテクチャを採用しています。
-
-UIは Spec / Flow / Page Object / Fixture、
-APIは Spec / Helper / Assertion / Schema に分離され、
-MSWを介して安定したテスト実行を実現しています。
-
-```mermaid
-flowchart TD
-
-CI["GitHub Actions"]
-
-subgraph UI["UI Layer"]
-Spec["Spec"]
-Flow["Flow"]
-Page["Page Object"]
-Browser["Browser（UI）"]
-
-Spec --> Flow
-Flow --> Page
-Page --> Browser
-end
-
-subgraph API["API Layer"]
-ApiSpec["API Spec"]
-Helper["API Helper"]
-Assert["Assertion"]
-Schema["Schema"]
-
-ApiSpec --> Helper
-Helper --> Assert
-Helper --> Schema
-end
-
-Fixture["Fixture Layer"]
-MSW["MSW Mock Layer"]
-Backend["Backend API"]
-
-CI --> Fixture
-
-Fixture --> Spec
-CI --> ApiSpec
-
-Helper --> MSW
-MSW --> Backend
-```
-
-各レイヤーの詳細設計については以下ページを参照してください。
-
-- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
-- [[Flow Layer設計]]
-- [[Page Object設計]]
-- [[Fixture / storageState設計]]
-- [[フォルダ構成 / ディレクトリ設計]]
-
----
-
 ### ■ API / Mock設計
 
 - [[API Testing（補助検証レイヤー）]]
@@ -144,36 +85,124 @@ MSWはCIの中核ではなく、API通信の再現性を担保するMockレイ�
 
 ---
 
+
 ## ■ CI設計
 
-本プロジェクトでは GitHub Actions によるCI自動実行を構築しています。
+本プロジェクトでは GitHub Actions を用いてE2Eテストの自動実行を行っています。
 
-CIは単なる自動実行基盤ではなく、
-E2Eテスト全体構成（UI / API / MSW）の統合実行環境として設計されています。
+CIは単なる実行基盤ではなく、
+UI / API / Mock（MSW）を統合したテスト実行レイヤーとして設計されています。
+
+---
+
+### ■ CIの役割
+
+CIは以下の責務を持ちます。
+
+- UI E2Eテストの自動実行
+- API Contractテストの実行
+- MSWモック環境の統合管理
+- テスト実行環境の統一化
+- フレーク防止と安定性担保
+
+---
 
 ### ■ CI実行内容
 
-CIでは以下を統一環境として実行します。
+CIでは以下を統一的に実行します。
 
-- UI E2Eテスト（Playwright）
+- Playwright UI E2Eテスト
 - API Contract Test
-- MSW Mock環境での実行
-- Pull Request時の自動実行
+- MSWを利用したモック環境実行
+- Pull Requestトリガー実行
+
+---
+
+### ■ アーキテクチャ
+
+```mermaid
+flowchart TD
+
+CI["GitHub Actions"]
+
+subgraph UI["UI Layer"]
+Spec["Spec"]
+Flow["Flow"]
+Page["Page Object"]
+Browser["Browser（UI）"]
+
+Spec --> Flow
+Flow --> Page
+Page --> Browser
+end
+
+subgraph API["API Layer"]
+ApiSpec["API Spec"]
+Helper["API Helper"]
+Assert["Assertion"]
+Schema["Schema"]
+
+ApiSpec --> Helper
+Helper --> Assert
+Helper --> Schema
+end
+
+Fixture["Fixture Layer"]
+MSW["MSW Mock Layer"]
+Backend["Backend API"]
+
+CI --> Fixture
+
+Fixture --> Spec
+CI --> ApiSpec
+
+Helper --> MSW
+MSW --> Backend
+```
+（UI / API / Fixture / MSW / Backend の全体図）
+
+---
+
+### ■ 関連設計
+
+各レイヤーの詳細設計については以下ページを参照してください。
+
+- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
+- [[Flow Layer設計]]
+- [[Page Object設計]]
+- [[Fixture / storageState設計]]
+- [[フォルダ構成 / ディレクトリ設計]]
 
 ---
 
 ### ■ 安定性設計
 
-CIではテストの安定性を保証するため以下を採用しています。
+CIではテストの安定性を担保するため以下を採用しています。
 
 - retryによるフレーク対策
 - trace取得によるデバッグ性向上
-- worker制御による並列安定化
+- worker制御による並列実行安定化
 - MSWによる外部依存排除
 
-これらは単なるCI最適化ではなく、
-E2Eテストの再現性・決定性を保証するための設計です。
+---
 
+### ■ 設計思想
+
+CIは単なる実行環境ではなく、
+E2Eテスト全体の品質保証レイヤーとして機能します。
+
+特に以下を重視しています。
+
+- ローカルとCIの挙動統一
+- UI / API / Mockの責務分離
+- 再現性と決定性の確保
+- 長期保守性の担保
+
+---
+
+### ■ 補足
+
+本CI設計は SauceDemo を対象としたE2Eテスト基盤の一部として構築されています。
 ---
 
 ## ■ テスト設計方針
