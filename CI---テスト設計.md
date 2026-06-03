@@ -85,7 +85,74 @@ CIはUI / API / Mock（MSW）を統合したテスト実行基盤として設計
 
 ## ■ アーキテクチャ
 
-（※図は後で挿入）
+```mermaid
+flowchart TD
+
+CI["CI / GitHub Actions"]
+
+%% =========================
+%% UI Layer
+%% =========================
+subgraph UI["UI Layer (E2E)"]
+Spec["Spec"]
+Flow["Flow"]
+Page["Page Object"]
+Browser["Browser"]
+end
+
+%% =========================
+%% API Layer
+%% =========================
+subgraph API["API Layer (Contract Test)"]
+ApiSpec["API Spec"]
+Helper["API Helper"]
+Assert["Assertion"]
+Schema["Schema"]
+end
+
+%% =========================
+%% Fixture Layer
+%% =========================
+Fixture["Fixture Layer (auth / state)"]
+
+%% =========================
+%% Mock Layer
+%% =========================
+MSW["MSW Mock Layer"]
+
+%% =========================
+%% Backend
+%% =========================
+Backend["Backend API"]
+
+%% =========================
+%% CI Flow
+%% =========================
+CI --> Spec
+CI --> ApiSpec
+CI --> Fixture
+
+%% =========================
+%% UI Flow
+%% =========================
+Spec --> Flow
+Flow --> Page
+Page --> Browser
+
+%% =========================
+%% API Flow
+%% =========================
+ApiSpec --> Helper
+Helper --> Assert
+Helper --> Schema
+
+%% =========================
+%% Network Control
+%% =========================
+Browser --> MSW
+Helper --> MSW
+MSW --> Backend
+```
 
 ---
 
