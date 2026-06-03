@@ -173,6 +173,7 @@ MSW --> Backend
 - [[Page Object設計]]
 - [[Fixture / storageState設計]]
 - [[フォルダ構成 / ディレクトリ設計]]
+- [[API Schema設計（Contract   Type   Validation）]]
 
 ---
 
