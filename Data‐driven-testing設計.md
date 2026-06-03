@@ -47,7 +47,8 @@ Cases["テストケース配列"]
 Loop["for ... of"]
 Spec["Spec（テスト実行）"]
 
-Data --> Cases --> Loop --> Spec```
+Data --> Cases --> Loop --> Spec
+```
 
 ---
 
