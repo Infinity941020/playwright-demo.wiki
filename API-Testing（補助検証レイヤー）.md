@@ -22,12 +22,13 @@ API単体としての入出力の正しさを保証します。
 ```mermaid
 flowchart TD
 
-UI["UI E2E Test"]
+UI["UI E2E Test（Browser）"]
 API["API Test Layer"]
+
 MSW["MSW Mock Layer"]
 BE["Backend API（Contract Target）"]
 
-UI --> MSW
+UI --> BE
 API --> MSW --> BE
 ```
 
