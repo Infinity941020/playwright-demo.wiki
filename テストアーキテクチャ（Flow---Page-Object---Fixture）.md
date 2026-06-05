@@ -1,4 +1,3 @@
-
 # テストアーキテクチャ（Flow / Page Object / Fixture）
 
 ## ■ 概要
