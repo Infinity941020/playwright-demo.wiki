@@ -103,28 +103,18 @@ Spec --> Flow --> Page
 - ログアウト実行
 
 ```ts
-export class LoginFlow {
+import { LoginPage } from '../pages/LoginPage';
+
+export class LogoutFlow {
 
   constructor(
     private loginPage: LoginPage
   ) {}
 
-  async login(
-    username: string,
-    password: string
-  ) {
+  async logout() {
 
-    await this.loginPage.open();
-
-    await this.loginPage.enterUsername(
-      username
-    );
-
-    await this.loginPage.enterPassword(
-      password
-    );
-
-    await this.loginPage.clickLogin();
+    await this.loginPage.openMenu();
+    await this.loginPage.clickLogout();
   }
 }
 ```
