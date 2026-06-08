@@ -27,6 +27,12 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 
 ---
 
+## ■ API共通設計
+
+- [[API Schema設計（Contract / Type / Validation）]
+
+---
+
 ## ■ API設計レイヤー
 
 本APIテストは以下の責務分離構造で構成されています。
