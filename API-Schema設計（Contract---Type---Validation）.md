@@ -40,8 +40,6 @@ Schema Layerは以下の責務を持ちます。
 
 - loginSchema.ts
 - userSchema.ts
-- cartSchema.ts
-- checkoutSchema.ts（必要に応じて）
 
 ---
 
@@ -51,15 +49,30 @@ Schema Layerは以下の責務を持ちます。
 
 ### ■Schema
 
-- レスポンスの構造検証
+- レスポンス構造の定義
 - 型・必須項目・形式チェック
-- API契約の保証
+- API契約（Contract）の保証
+- レスポンスフォーマットの標準化
 
 ### ■Assertion
 
-- ビジネスロジックの検証
-- 値の妥当性確認
-- 状態遷移の検証
+- レスポンス内容の検証
+- status code検証
+- success / error判定
+- ビジネス要件に基づく検証
+
+```mermaid
+flowchart LR
+
+Spec["Spec"]
+
+ApiAssert["API Assertions"]
+
+Schema["Schema"]
+
+Spec --> ApiAssert
+ApiAssert --> Schema
+```
 
 ---
 
@@ -78,5 +91,12 @@ API仕様とテスト実装の依存関係を明確に分離しています。
 
 ## ■補足
 
-Schema LayerはAPI HelperやAssertion Layerと組み合わせて利用され、
-CI環境においてAPI契約テストの基盤として機能します。
+Schema LayerはapiHelperおよびapiAssertionsと組み合わせて利用されます。
+
+本プロジェクトでは、
+API実行をapiHelper、
+レスポンス検証をapiAssertions、
+契約定義をSchema Layerへ分離しています。
+
+これにより、API仕様変更時の影響範囲を局所化し、
+CI環境において安定したAPI契約テストを実現しています。
