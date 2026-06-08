@@ -153,7 +153,7 @@ UIテストは「操作」と「検証」を分離することで保守性を向
 
 * [[Flow Layer設計]]
 * [[Page Object設計]]
-* [[テストアーキテクチャ（Flow Page Object Fixture）]]
+* [[テストアーキテクチャ（Flow   Page Object   Fixture）]]
 * [[テスト設計方針（詳細設計）]]
 
 ---
