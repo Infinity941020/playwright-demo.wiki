@@ -23,7 +23,8 @@ Spec層およびFlow層を補助する共通処理レイヤーとして機能し
 本プロジェクトでは以下構造で管理しています。
 
 - api：API実行制御
-- assertions：検証処理
+- apiAssertions：API検証処理
+- uiAssertions：UI検証処理
 - schema：レスポンス構造定義
 - helpers：補助処理
 - urls.ts：URL管理
@@ -37,7 +38,8 @@ Flow["Flow層"]
 Utils["Utility Layer"]
 
 API["api"]
-Assert["assertions"]
+ApiAssert["apiAssertions"]
+UiAssert["uiAssertions"]
 Schema["schema"]
 Helper["helpers"]
 Urls["urls.ts"]
@@ -46,7 +48,8 @@ Spec --> Utils
 Flow --> Utils
 
 Utils --> API
-Utils --> Assert
+Utils --> ApiAssert
+Utils --> UiAssert
 Utils --> Schema
 Utils --> Helper
 Utils --> Urls
@@ -70,12 +73,12 @@ response取得を担当します。
 
 ---
 
-## ■assertions（検証層）
+## ■apiAssertions（API検証層）
 
-レスポンスおよびUI状態の検証を担当するレイヤー。
+APIレスポンス検証を担当するレイヤーです。
 
-Spec層からexpect処理を分離し、
-検証責務を集約しています。
+API実行処理と検証処理を分離し、
+HTTP契約検証を標準化しています。
 
 ### ■対象
 
@@ -83,9 +86,25 @@ Spec層からexpect処理を分離し、
 - userAssertions.ts
 - cartAssertions.ts
 - checkoutAssertions.ts
-- cartBadgeAssertions.ts
 - logoutAssertions.ts
 - commonAssertions.ts
+
+---
+
+## ■uiAssertions（UI検証層）
+
+UI状態および画面表示検証を担当するレイヤーです。
+
+Spec層からUI検証ロジックを分離し、
+再利用可能な検証処理として集約しています。
+
+### ■対象
+
+- loginAssertions.ts
+- cartAssertions.ts
+- cartBadgeAssertions.ts
+- checkoutAssertions.ts
+- logoutAssertions.ts
 
 ---
 
@@ -109,8 +128,11 @@ APIレスポンス構造および
 テスト前準備および
 共通処理を担当するレイヤー。
 
-Flow層より軽量な
-テスト補助処理として利用されます。
+Arrange処理や共通前準備を集約し、
+Spec層から重複コードを排除する目的で利用しています。
+
+業務フローを持つFlow層とは責務を分離し、
+軽量な補助処理のみを管理します。
 
 ### ■対象
 
@@ -141,12 +163,25 @@ flowchart LR
 
 Spec["Spec"]
 Flow["Flow"]
+
 Utility["Utility Layer"]
-Infra["API / MSW / Assertion"]
+
+API["api"]
+ApiAssert["apiAssertions"]
+UiAssert["uiAssertions"]
+Schema["schema"]
+Helper["helpers"]
 
 Spec --> Flow
+
+Spec --> Utility
 Flow --> Utility
-Utility --> Infra
+
+Utility --> API
+Utility --> ApiAssert
+Utility --> UiAssert
+Utility --> Schema
+Utility --> Helper
 ```
 
 ---
@@ -154,4 +189,7 @@ Utility --> Infra
 ## ■補足
 
 Utility Layerは
-Flow層・API Layer・Spec層を横断的に補助する共通基盤として設計されています。
+Spec層およびFlow層から利用される共通基盤として設計されています。
+
+API実行・検証・スキーマ管理・補助処理を責務ごとに分離し、
+再利用性と保守性の向上を目的としています。
