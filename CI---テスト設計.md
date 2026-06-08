@@ -32,7 +32,7 @@ CIはテスト実行基盤であると同時に、
 
 ### ■ テスト基盤 / 共通レイヤー
 
-- [[CI設計（GitHub Actions Playwright運用）]]
+- [[CI設計（GitHub Actions   Playwright運用）]]
 - [[Utility Layer（共通処理レイヤー）]]
 
 ---
