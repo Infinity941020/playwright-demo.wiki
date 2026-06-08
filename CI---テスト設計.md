@@ -30,6 +30,11 @@ CIはテスト実行基盤であると同時に、
 ### ■ テスト実装戦略
 - [[Data‐driven testing設計]]
 
+### ■ テスト基盤 / 共通レイヤー
+
+- [[CI設計（GitHub Actions Playwright運用）]]
+- [[Utility Layer（共通処理レイヤー）]]
+
 ---
 
 ## ■ UI / API責務分離
