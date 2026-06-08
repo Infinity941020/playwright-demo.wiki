@@ -29,7 +29,7 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 
 ## ■ API共通設計
 
-- [[API Schema設計（Contract / Type / Validation）]
+- [[API Schema設計（Contract   Type   Validation）]
 
 ---
 
