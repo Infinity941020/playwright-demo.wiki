@@ -36,7 +36,7 @@ CIでは以下を自動実行します。
 - Node.jsセットアップ
 - 依存関係インストール
 - Playwrightブラウザセットアップ
-- 全テスト実行
+- Playwrightテスト実行
 
 ```mermaid
 flowchart TD
@@ -69,7 +69,6 @@ Playwright設定を切り替えています。
 
 - trace常時取得
 - video常時取得
-- slowMo有効
 - デバッグ効率優先
 
 ```mermaid
@@ -159,8 +158,10 @@ traceおよびvideoは
 
 CI構成は、
 Playwright標準構成をベースに、
-E2E運用を考慮して最適化しています。
+UIテスト・APIテストを統合した
+E2Eテスト基盤として設計しています。
 
 また、
 MSWを利用することで、
-CI環境でも外部API依存を排除しています。
+Mock対象APIについては外部依存を排除し、
+再現性の高いテスト実行を実現しています。
