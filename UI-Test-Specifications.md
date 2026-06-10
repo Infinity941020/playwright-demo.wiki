@@ -42,6 +42,7 @@
 ### ■ テスト実装戦略
 
 - [[Data‐driven testing設計]]
+- [[Visual Regression Testing]]
 
 ---
 
