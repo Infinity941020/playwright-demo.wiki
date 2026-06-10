@@ -26,13 +26,13 @@ Visual Regression Testing は
 
 全Visualテスト実行
 
-```ts
+```text
 npx playwright test tests/visual
 ```
 
 個別実行
 
-```ts
+```text
 npx playwright test tests/visual/login-visual.spec.ts
 ```
 
@@ -43,7 +43,7 @@ npx playwright test tests/visual/login-visual.spec.ts
 UI変更が仕様変更である場合のみ
 Snapshotを更新する。
 
-```ts
+```text
 npx playwright test tests/visual --update-snapshots
 ```
 
