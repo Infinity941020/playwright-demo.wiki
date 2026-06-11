@@ -87,3 +87,17 @@ Visual Regression TestingはUI回帰検知を目的とします。
 * 仕様変更時のみSnapshot更新
 
 UIテストとVisualテストを分離することで、保守性と原因切り分けの容易性を確保しています。
+
+---
+
+## CI / ローカル実行の扱い
+
+Visual Regression TestingはGitHub Actions（Ubuntu環境）を基準としています。
+
+そのため以下の挙動は仕様です：
+
+- CI（Ubuntu）ではすべてのVisualテストが正として扱われる
+- ローカル（Windows）ではフォント・レンダリング差異により差分が発生する場合がある
+- ローカルの差分は参考情報であり、最終判定には使用しない
+
+Visual Regressionの正否判定は必ずCI結果（GitHub Actions）を基準とします。
