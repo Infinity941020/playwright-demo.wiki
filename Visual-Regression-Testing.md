@@ -37,7 +37,9 @@ Visual Regression Testingは機能テストではなく、UIレイアウトや�
 
 ## 実行方法
 
-全Visualテストの実行や個別実行が可能です。
+Visual Regressionテストはローカル環境およびCI環境で実行可能です。
+
+CIと同じ条件で確認したい場合はDocker環境での実行を推奨します。
 
 ---
 
@@ -45,12 +47,10 @@ Visual Regression Testingは機能テストではなく、UIレイアウトや�
 
 Visual Regressionテストは以下のコマンドで実行します。
 
-全体実行・回帰確認の基本コマンドとして使用します。
-
-また、CIと同じ条件で確認したい場合はDocker環境での実行を推奨します。
+全体回帰確認の基本コマンドとして使用します。
 
 ```bash
-npx playwright test tests/visual --update-snapshots
+npx playwright test tests/visual
 ```
 
 ---
@@ -59,7 +59,7 @@ npx playwright test tests/visual --update-snapshots
 
 特定の画面のみを対象に実行する場合は、ファイル単位で実行します。
 
-これにより差分原因の切り分けが容易になります。
+差分原因の切り分けやデバッグ時に利用します。
 
 ```bash
 npx playwright test tests/visual/login-visual.spec.ts
@@ -67,58 +67,38 @@ npx playwright test tests/visual/login-visual.spec.ts
 
 ---
 
-## Snapshot生成
+### Docker環境での実行（CI再現）
 
-初回実行時はSnapshotを生成します。
+CIと同一環境（Linux / Ubuntu）での再現確認を行う場合はDockerを使用します。
 
-生成されたSnapshotは以降の比較基準として利用されます。
+ローカル環境との差分確認やCI再現時に利用します。
+
+```bash
+docker run --rm pw-demo npx playwright test tests/visual
+```
 
 ---
 
-## Snapshot更新ルール
+## Snapshot運用
 
+SnapshotはVisual Regression Testingの比較基準として利用されます。
+
+### 初回生成
+初回実行時にSnapshotが生成され、以降の基準となります。
+
+---
+
+### 更新ルール
 UI変更が仕様変更である場合のみSnapshotを更新します。
 
-仕様変更を伴わない差分検知時は、原因調査を優先します。
+仕様変更を伴わない差分検知時は原因調査を優先します。
 
 安易なSnapshot更新は禁止とします。
 
 ---
 
-## Visual差分の許容ルール
-
-Visual Regressionでは、環境差による軽微な表示差分を許容します。
-
-特に以下の差分は環境依存として扱い、即NG判定とはしません。
-
-### 許容対象
-- フォントレンダリング差（アンチエイリアス差）
-- サブピクセル単位の描画差
-- OS / Docker / CI間の描画エンジン差
-- 文字エッジや軽微な色差
-
-### 判定基準
-- レイアウト崩れ・位置ズレ → NG
-- 要素欠落・構造変化 → NG
-- 文字・アイコンの軽微な見え方差 → 許容
-
----
-
-### 判定基準
-
-UI差分は以下の基準で判断します。
-
-* レイアウト崩れ・位置ズレ → NG
-* 要素欠落・構造変化 → NG
-* 文字・アイコンの軽微な見え方差 → 許容
-
----
-
-## Snapshot更新コマンド
-
-UI変更が仕様変更である場合のみSnapshotを更新します。
-
-Snapshot更新は慎重に行い、意図しないUI変更時の更新は禁止とします。
+### 更新コマンド
+Snapshot更新時は専用コマンドを使用します。
 
 ```bash
 npx playwright test tests/visual --update-snapshots
@@ -136,20 +116,6 @@ Visual Regression TestingはUI回帰検知を目的とします。
 * 仕様変更時のみSnapshot更新
 
 UIテストとVisualテストを分離することで、保守性と原因切り分けの容易性を確保しています。
-
----
-
-## CI / ローカル実行の扱い
-
-Visual Regression TestingはGitHub Actions（Ubuntu環境）を基準としています。
-
-そのため以下の挙動は仕様です：
-
-- CI環境ではすべてのVisualテストが正として扱われる
-- ローカル環境ではフォント・レンダリング差異により差分が発生する場合がある
-- ローカルの差分は参考情報であり、最終判定には使用しない
-
-Visual Regressionの正否判定は必ずCI結果を基準とします。
 
 ---
 
