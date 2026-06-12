@@ -37,13 +37,29 @@ Visual Regression Testingは機能テストではなく、UIレイアウトや�
 
 ## 実行方法
 
-### 全Visualテスト実行
+全Visualテストの実行や個別実行が可能です。
+
+---
+
+### Visualテスト実行
+
+Visual Regressionテストは以下のコマンドで実行します。
+
+全体実行・回帰確認の基本コマンドとして使用します。
+
+また、CIと同じ条件で確認したい場合はDocker環境での実行を推奨します。
 
 ```bash
-npx playwright test tests/visual
+npx playwright test tests/visual --update-snapshots
 ```
 
-### 個別実行
+---
+
+### 個別テスト実行
+
+特定の画面のみを対象に実行する場合は、ファイル単位で実行します。
+
+これにより差分原因の切り分けが容易になります。
 
 ```bash
 npx playwright test tests/visual/login-visual.spec.ts
@@ -55,10 +71,6 @@ npx playwright test tests/visual/login-visual.spec.ts
 
 初回実行時はSnapshotを生成します。
 
-```bash
-npx playwright test tests/visual --update-snapshots
-```
-
 生成されたSnapshotは以降の比較基準として利用されます。
 
 ---
@@ -67,13 +79,50 @@ npx playwright test tests/visual --update-snapshots
 
 UI変更が仕様変更である場合のみSnapshotを更新します。
 
-```bash
-npx playwright test tests/visual --update-snapshots
-```
-
 仕様変更を伴わない差分検知時は、原因調査を優先します。
 
 安易なSnapshot更新は禁止とします。
+
+---
+
+## Visual差分の許容ルール
+
+Visual Regressionでは、環境差による軽微な表示差分を許容します。
+
+特に以下の差分は環境依存として扱い、即NG判定とはしません。
+
+### 許容対象
+- フォントレンダリング差（アンチエイリアス差）
+- サブピクセル単位の描画差
+- OS / Docker / CI間の描画エンジン差
+- 文字エッジや軽微な色差
+
+### 判定基準
+- レイアウト崩れ・位置ズレ → NG
+- 要素欠落・構造変化 → NG
+- 文字・アイコンの軽微な見え方差 → 許容
+
+---
+
+### 判定基準
+
+UI差分は以下の基準で判断します。
+
+* レイアウト崩れ・位置ズレ → NG
+* 要素欠落・構造変化 → NG
+* 文字・アイコンの軽微な見え方差 → 許容
+
+---
+
+## Snapshot更新コマンド
+
+UI変更が仕様変更である場合のみSnapshotを更新します。
+
+Snapshot更新は慎重に行い、意図しないUI変更時の更新は禁止とします。
+
+```bash
+npx playwright test tests/visual --update-snapshots
+```
 
 ---
 
@@ -96,8 +145,41 @@ Visual Regression TestingはGitHub Actions（Ubuntu環境）を基準として�
 
 そのため以下の挙動は仕様です：
 
-- CI（Ubuntu）ではすべてのVisualテストが正として扱われる
-- ローカル（Windows）ではフォント・レンダリング差異により差分が発生する場合がある
+- CI環境ではすべてのVisualテストが正として扱われる
+- ローカル環境ではフォント・レンダリング差異により差分が発生する場合がある
 - ローカルの差分は参考情報であり、最終判定には使用しない
 
-Visual Regressionの正否判定は必ずCI結果（GitHub Actions）を基準とします。
+Visual Regressionの正否判定は必ずCI結果を基準とします。
+
+---
+
+## CIとローカルの関係
+
+Visual Regression TestingはCI（GitHub Actions / Ubuntu環境）を正とし、ローカル環境は補助的な検証環境として扱います。
+
+そのため、実行環境によって差分が発生する場合がありますが、これは仕様として許容されます。
+
+CIを最終的な判定基準とし、ローカル環境の結果は参考情報として扱います。
+
+## CIとローカルの関係（図）
+
+Visual Regression Testingにおける実行環境と判定基準の関係を示します。
+
+```mermaid
+flowchart TD
+
+    A[GitHub Actions<br/>Ubuntu / CI] --> B[Playwright Tests]
+
+    A -->|正式な基準環境| A1[Snapshot基準]
+    A -->|最終判定| A2[CI結果]
+
+    B --> C[Docker / Linux環境]
+    B --> D[Local / Windows環境]
+
+    C --> E[軽微な描画差]
+    D --> E[軽微な描画差]
+
+    E --> F[Visual Diff発生]
+
+    F --> G[CI基準で判定]
+```
