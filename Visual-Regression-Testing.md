@@ -26,12 +26,12 @@ Visual Regression Testingは機能テストではなく、UIレイアウトや�
 
 現在の対象画面は以下の通りです。
 
-* Login
-* Inventory
-* Cart
-* Checkout Step One
-* Checkout Step Two
-* Checkout Complete
+* Login（ログイン画面）
+* Inventory（商品一覧画面）
+* Cart（カート画面）
+* Checkout Step One（入力画面）
+* Checkout Step Two（確認画面）
+* Checkout Complete（完了画面）
 
 ---
 
