@@ -36,18 +36,53 @@ CIでは以下を自動実行します。
 - Node.jsセットアップ
 - 依存関係インストール
 - Playwrightブラウザセットアップ
-- Playwrightテスト実行
+- テスト種別ごとのPlaywright実行
+
+実行対象：
+
+- UI Tests
+  - Chromium
+  - Firefox
+  - WebKit
+
+- API Tests
+  - Chromium
+
+- Visual Tests
+  - Chromium
 
 ```mermaid
 flowchart TD
 
 Push["Push / Pull Request"]
+
 Actions["GitHub Actions"]
+
 Setup["Environment Setup"]
-Playwright["Playwright Test"]
+
+
+UI["UI Tests<br/>Chromium / Firefox / WebKit"]
+
+API["API Tests<br/>Chromium"]
+
+Visual["Visual Tests<br/>Chromium"]
+
+
 Report["Test Result"]
 
-Push --> Actions --> Setup --> Playwright --> Report
+
+Push --> Actions
+
+Actions --> Setup
+
+Setup --> UI
+Setup --> API
+Setup --> Visual
+
+UI --> Report
+API --> Report
+Visual --> Report
+
 ```
 
 ---
@@ -55,19 +90,28 @@ Push --> Actions --> Setup --> Playwright --> Report
 ## ■CI実行最適化
 
 CI実行環境の構築時間削減および
-安定した運用を目的として、
+安定したテスト実行を目的として、
 キャッシュ戦略を導入しています。
 
 対象：
 
-- npm dependency cache
-- Playwright browser cache
+- npm依存パッケージキャッシュ
+- Playwrightブラウザキャッシュ
+
+npm依存パッケージについては、
+GitHub ActionsのNode.jsセットアップ時に
+npmキャッシュを利用しています。
+
+また、Playwrightブラウザについては、
+GitHub Actionsのキャッシュ機能を利用し、
+ブラウザバイナリを再利用する構成としています。
 
 初回CI実行時にキャッシュを生成し、
-2回目以降の実行では既存キャッシュを再利用することで、
+2回目以降の実行では既存キャッシュを利用することで、
 依存関係およびブラウザ環境の再取得を削減しています。
 
-これにより、テスト実行前の環境構築処理を効率化し、
+これにより、
+テスト実行前の環境構築時間を短縮し、
 継続的なCI運用の安定性向上を実現しています。
 
 ---
@@ -82,7 +126,8 @@ Playwright設定を切り替えています。
 
 - retries有効化
 - worker数制御
-- traceはretry時のみ取得
+- traceは失敗時のみ保持
+- videoは失敗時のみ保持
 - 失敗時解析を優先
 
 ### ■ローカル環境
@@ -106,15 +151,48 @@ CI -->|"stability priority"| Retry["retry / worker制御"]
 
 ## ■retries設定
 
-CI環境では、
-一時的な環境依存失敗を考慮し、
-retryを有効化しています。
+CI環境では、  
+通常実行時は高速・安定性を優先し、  
+失敗発生時の解析に必要な詳細情報を取得する構成にしています。
 
 目的：
 
-- flaky test対策
-- CI安定化
-- 一時的失敗吸収
+- 一時的な失敗の吸収
+- flaky test発生時の安定化
+- CI結果の信頼性向上
+- 失敗時の原因解析情報取得
+
+CI環境では、  
+通常実行時は高速・安定性を優先し、  
+再試行が発生した場合のみ詳細情報を取得する構成にしています。
+
+---
+
+### ■動作方針
+
+#### CI環境
+
+- 初回実行
+  - 通常通りテスト実行
+  - 不要なtrace/video取得は抑制
+
+- 失敗時
+  - retry実行
+  - 失敗原因調査用のtrace/videoを保持
+
+#### ローカル環境
+
+- retryなし
+- trace/video常時取得
+- 開発時のデバッグ効率を優先
+
+---
+
+CIでは安定性と実行効率を優先し、  
+ローカルでは調査・デバッグ効率を優先することで、  
+環境ごとの役割に合わせたテスト実行設定を実現しています。
+
+以下はPlaywright Configにおける設定例です。
 
 ```ts
 const isCI = !!process.env.CI;
@@ -126,14 +204,17 @@ export default defineConfig({
   workers: isCI ? 2 : undefined,
 
   use: {
+
     trace: isCI
-      ? 'on-first-retry'
+      ? 'retain-on-failure'
       : 'on',
 
     video: isCI
       ? 'retain-on-failure'
-      : 'on'
+      : 'on',
+
   }
+
 });
 ```
 
@@ -141,26 +222,75 @@ export default defineConfig({
 
 ## ■worker制御
 
-CI環境では、
-負荷分散および安定性確保のため、
+CI環境では、  
+テスト実行時の負荷分散と安定性確保を目的として、  
 worker数を制御しています。
+
+ローカル環境では、  
+利用可能なCPUリソースを活用して高速実行するため、  
+worker数はPlaywright標準設定に任せています。
+
+一方、CI環境では実行環境のリソースが固定されているため、  
+過剰な並列実行による不安定化を防止する目的で  
+worker数を制限しています。
+
+---
+
+### ■設定方針
+
+#### CI環境
+
+- worker数を固定
+- リソース競合を抑制
+- テスト結果の安定性を優先
+
+#### ローカル環境
+
+- worker数は環境依存
+- 実行速度を優先
+- 開発時の効率を重視
+
+---
+
+worker制御により、  
+CI環境では安定した再現性のあるテスト実行を実現し、  
+ローカル環境では柔軟な高速実行を可能にしています。
 
 ---
 
 ## ■trace / video方針
 
-traceおよびvideoは
-ローカルとCIで取得方針を分離しています。
+traceおよびvideoは、
+実行環境ごとに取得目的を分離しています。
 
-### ■CI
+CI環境では、
+実行時間や成果物容量を考慮し、
+失敗時の原因調査に必要な情報を中心に取得します。
 
-- trace：on-first-retry
-- video：失敗時中心
+ローカル環境では、
+開発時のデバッグ効率を優先し、
+テスト実行時の詳細情報を常時取得する設定としています。
 
-### ■ローカル
+---
 
-- trace：常時
-- video：常時
+### ■CI環境
+
+- trace：失敗時のみ保持
+- video：失敗時のみ保持
+- 成功ケースでは不要な成果物生成を抑制
+- retry発生時や失敗時の解析を優先
+
+### ■ローカル環境
+
+- trace：常時取得
+- video：常時取得
+- 開発時の調査・デバッグ効率を優先
+
+---
+
+CIでは実行安定性と成果物管理を重視し、
+ローカルでは問題調査のしやすさを重視することで、
+環境ごとに適切なテスト運用を実現しています。
 
 ---
 
