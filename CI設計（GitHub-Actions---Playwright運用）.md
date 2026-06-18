@@ -116,6 +116,65 @@ GitHub Actionsのキャッシュ機能を利用し、
 
 ---
 
+## ■Slack通知連携
+
+CI実行結果をSlackへ通知する仕組みを導入しています。
+
+GitHub Actionsの実行完了後、
+UI / API / Visual Testsの結果を集約し、
+Slackへ1件の通知として送信します。
+
+これにより、CI実行結果をリアルタイムに確認でき、
+テスト失敗時の早期検知および原因調査開始までの時間短縮を実現しています。
+
+---
+
+## ■通知構成
+
+通知処理はGitHub Actionsのnotify Jobで実装しています。
+
+構成：
+
+GitHub Actions
+
+↓
+
+Test Jobs
+- UI Tests
+- API Tests
+- Visual Tests
+
+↓
+
+notify Job
+
+↓
+
+Slack Incoming Webhook
+
+↓
+
+Slack Channel
+(#github-actions)
+
+---
+
+## ■Secret管理
+
+Slack Webhook URLはGitHub Actions Secretとして管理しています。
+
+GitHub Actions Secret名：
+
+- SLACK_WEBHOOK_URL
+
+WorkflowではSecret経由で参照し、
+Webhook URL自体は直接記載しない構成としています。
+
+これにより、認証情報をリポジトリ内に保持せず、
+安全にSlack通知を実行できる構成としています。
+
+---
+
 ## ■Playwright CI設定
 
 CI環境では、
