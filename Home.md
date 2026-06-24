@@ -12,7 +12,10 @@ E2E自動テストプロジェクトの設計・仕様整理です。
 - Page Object Model + Flow Layer設計
 - MSWによるAPI Mock構成
 - GitHub Actions によるCI自動実行
-- 全49テストケース安定稼働
+- UIテスト30シナリオ（3ブラウザ実行：90件）
+- APIテスト19件
+- Visual Regressionテスト6件
+- 合計115テストが安定稼働
 
 ---
 
