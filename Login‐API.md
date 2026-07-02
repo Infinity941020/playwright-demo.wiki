@@ -74,19 +74,17 @@ POST /api/login
 
 ---
 
-## ■ MSW設計
+## ■ MSW利用
 
-本APIテストではReqRes API仕様をベースにレスポンス検証を行っています。
+本APIではReqRes API仕様をベースに、MSWによるモック環境でHTTP契約を検証しています。
 
-MSWを利用し、HTTP通信をMock化することで以下を実現しています。
+利用するMock Handler
 
-- 外部API依存排除
-- 安定したテスト実行
-- レスポンス制御の統一
-- 異常系レスポンス再現
+- loginHandlers.ts
+- userHandlers.ts
 
-本テストはHTTP契約検証に特化しており、
-UI状態や画面遷移は扱いません。
+MSW全体の構成・ライフサイクルについては、
+「MSW（Mock Service Worker）構成設計」を参照してください。
 
 ---
 
@@ -108,12 +106,14 @@ UI状態や画面遷移は扱いません。
 API実行処理は以下の2層構造で管理されています。
 
 #### ■ apiHelper
+
 - HTTPリクエスト実行層
 - endpoint統一
 - request.post / get / delete のラップ処理
 - ビジネスロジックは持たない
 
 #### ■ Fixture
+
 - Login / Cart / Checkout / Logout の業務APIインターフェース
 - テストコードからHTTP詳細を完全排除
 - API利用を統一インターフェース化
@@ -131,7 +131,7 @@ API実行処理は以下の2層構造で管理されています。
 - レスポンス契約管理
 - レスポンス整合性維持
 
-※ schemaはutils層で統一管理されています（apiHelper / Fixtureとは分離）
+※schemaはutils層で統一管理されています（apiHelper / Fixtureとは分離）
 
 ---
 
@@ -161,4 +161,7 @@ Login APIは認証基盤を担う重要APIです。
 
 ## ■ 補足
 
-本APIテストはReqRes API仕様に準拠しています。
+本APIはReqRes API仕様をベースに、MSWを利用してHTTP契約を再現しています。
+
+MSWの設計・ライフサイクル・共通構成については
+「MSW（Mock Service Worker）構成設計」を参照してください。
