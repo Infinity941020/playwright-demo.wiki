@@ -1,48 +1,46 @@
 # API Assertions設計
 
-## ■ 概要
+## ■概要
 
-本ページでは、本プロジェクトにおけるAPI Assertion Layerの設計方針について定義します。
+本ページでは、本プロジェクトにおけるAPI Assertion Layerの役割と責務について説明します。
 
-API Assertion Layerは、APIレスポンス検証を集約する責務分離レイヤーとして導入しています。
+API Assertion Layerは、APIレスポンスの検証を担当する専用レイヤーです。
 
-APIテストでは、レスポンス検証をSpec層へ直接記述せず、
-Assertion Layerへ集約することで保守性と再利用性を向上させています。
-
----
-
-## ■ 目的
-
-* API検証責務の集約
-* Spec層の簡潔化
-* レスポンス検証の再利用化
-* API契約検証の標準化
-* 保守性向上
+API実行処理と検証処理を分離することで、テストコードの可読性と保守性を向上させています。
 
 ---
 
-## ■ 役割
+## ■目的
 
-API Assertion Layerは以下責務を持ちます。
-
-* status code検証
-* response body検証
-* successレスポンス検証
-* errorレスポンス検証
-* API契約検証補助
+- APIレスポンス検証を集約する
+- Spec層から検証処理を分離する
+- API契約検証を共通化する
+- 検証ロジックの再利用性を向上させる
 
 ---
 
-## ■ 構成
+## ■役割
+
+API Assertion Layerは以下を担当します。
+
+- Status Code検証
+- Response Body検証
+- Successレスポンス検証
+- Errorレスポンス検証
+- API契約検証
+
+---
+
+## ■構成
 
 本プロジェクトでは以下Assertionsを実装しています。
 
-* loginAssertions.ts
-* cartAssertions.ts
-* checkoutAssertions.ts
-* logoutAssertions.ts
-* userAssertions.ts
-* commonAssertions.ts
+- loginAssertions.ts
+- cartAssertions.ts
+- checkoutAssertions.ts
+- logoutAssertions.ts
+- userAssertions.ts
+- commonAssertions.ts
 
 ```mermaid
 flowchart LR
@@ -62,113 +60,94 @@ Assertion --> Schema
 
 ---
 
-## ■ loginAssertions
+## ■loginAssertions
 
-Login APIのレスポンス検証を担当します。
+Login APIレスポンスを検証します。
 
-### ■ 責務
+### ■責務
 
-* ログイン成功検証
-* ログイン失敗検証
-* token存在確認
-* status code確認
-
----
-
-## ■ cartAssertions
-
-Cart APIのレスポンス検証を担当します。
-
-### ■ 責務
-
-* 商品追加検証
-* 商品削除検証
-* Cart一覧検証
-* レスポンス整合性確認
+- ログイン成功
+- ログイン失敗
+- Token存在確認
+- Status Code確認
 
 ---
 
-## ■ checkoutAssertions
+## ■cartAssertions
 
-Checkout APIのレスポンス検証を担当します。
+Cart APIレスポンスを検証します。
 
-### ■ 責務
+### ■責務
 
-* Checkout成功検証
-* 必須項目検証
-* エラーレスポンス検証
-* 購入完了レスポンス確認
-
----
-
-## ■ logoutAssertions
-
-Logout APIのレスポンス検証を担当します。
-
-### ■ 責務
-
-* ログアウト成功検証
-* 未認証エラー検証
-* リクエスト異常系検証
+- 商品追加
+- 商品削除
+- Cart一覧
+- レスポンス整合性
 
 ---
 
-## ■ userAssertions
+## ■checkoutAssertions
 
-User APIのレスポンス検証を担当します。
+Checkout APIレスポンスを検証します。
 
-### ■ 責務
+### ■責務
 
-* ユーザー情報取得検証
-* レスポンス項目検証
-* 存在しないユーザー検証
-
----
-
-## ■ commonAssertions
-
-共通検証処理を管理します。
-
-### ■ 責務
-
-* status code検証
-* success判定
-* error判定
-* 共通レスポンス検証
+- Checkout成功
+- 必須項目エラー
+- エラーレスポンス
+- 購入完了レスポンス
 
 ---
 
-## ■ API Assertion Layerの特徴
+## ■logoutAssertions
 
-* HTTP通信を実行しない
-* API Helperを呼び出さない
-* 検証責務のみを担当する
-* Spec層から再利用可能
-* API契約検証を標準化する
+Logout APIレスポンスを検証します。
 
----
+### ■責務
 
-## ■ API Assertion Layer採用理由
-
-レスポンス検証をSpec層へ直接記述すると、
-同じ検証ロジックが複数箇所へ重複しやすくなります。
-
-Assertion Layerへ集約することで、
-検証処理を共通化し、
-API仕様変更時の修正範囲を最小化できます。
-
-また、APIテスト全体の可読性向上と
-責務分離を実現できます。
+- ログアウト成功
+- 未認証エラー
+- 異常系レスポンス
 
 ---
 
-## ■ Spec層との関係
+## ■userAssertions
+
+User APIレスポンスを検証します。
+
+### ■責務
+
+- ユーザー情報取得
+- レスポンス項目確認
+- 存在しないユーザー確認
+
+---
+
+## ■commonAssertions
+
+API共通の検証処理を担当します。
+
+### ■責務
+
+- Status Code検証
+- Success判定
+- Error判定
+- 共通レスポンス検証
+
+---
+
+## ■API Assertion Layerの特徴
+
+- HTTP通信は実行しない
+- APIレスポンスの検証のみを担当する
+- API Helperから受け取ったレスポンスを検証する
+
+---
+
+## ■Spec層との関係
 
 Spec層はAPI Helperで取得したレスポンスを
 Assertion Layerへ渡して検証します。
-
-これにより、
-テストケースから検証実装を分離しています。
 
 ```ts
 import { validateCartCreated } from '../utils/apiAssertions/cartAssertions';
@@ -189,21 +168,8 @@ test('Cart追加が成功すること', async () => {
 
 ---
 
-## ■ 設計思想
+## ■補足
 
-* API実行と検証を分離する
-* 検証責務を一元管理する
-* API契約変更へ対応しやすくする
-* Spec層を簡潔に保つ
-* 再利用可能な検証レイヤーを構築する
+APIテスト全体の構成や設計思想については、「API Test Specifications」を参照してください。
 
----
-
-## ■ 補足
-
-本プロジェクトでは、
-APIテストをHTTP契約検証レイヤーとして位置付けています。
-
-そのため、
-API実行処理はapiHelper、
-レスポンス検証はAssertion Layerへ責務分離しています。
+Schemaとの連携については、「API Schema設計」を参照してください。
