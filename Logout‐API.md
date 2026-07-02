@@ -91,32 +91,16 @@ POST /api/logout
 
 ---
 
-## ■ MSW設計
+## ■ MSW構成
 
-Logout APIはMSWにより完全Mock化されています。
+本APIはMSWによりMock化されています。
 
-### ■ handler責務
+- handler：logoutHandlers.ts
+- server：server.ts
+- setup：msw.setup.ts
 
-- logoutHandlers.ts
-  - ログアウト成功
-  - 未認証制御
-  - エラーレスポンス
-
----
-
-### ■ server統合
-
-- server.ts
-  - handler統合管理
-
----
-
-### ■ setup制御
-
-- msw.setup.ts
-  - lifecycle制御
-
-MSWは認証状態（未認証・正常・不正リクエスト）を制御し、セキュリティ観点の再現性を担保しています。
+MSWの設計・ライフサイクル・共通構成については
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
 
 ---
 
@@ -136,12 +120,14 @@ MSWは認証状態（未認証・正常・不正リクエスト）を制御し�
 Logout APIは以下の2層構造で管理されています。
 
 #### ■ apiHelper
+
 - HTTPリクエスト実行層
 - POST /api/logout の実行制御
 - Authorization header付与対応
 - 低レイヤ通信処理の統一
 
 #### ■ Fixture
+
 - Logoutの業務インターフェース層
 - ログアウト処理の抽象化
 - 認証状態を意識したAPI操作
