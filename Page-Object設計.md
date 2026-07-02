@@ -2,9 +2,13 @@
 
 ## ■概要
 
-本ページでは、本プロジェクトで採用しているPage Object Model（POM）の役割と構成について説明します。
+本ページでは、本プロジェクトにおけるPage Object Layerの役割と責務について説明します。
 
-Page Objectは、画面ごとのUI操作およびセレクタ管理を担当し、DOM操作を集約するレイヤーです。
+Page Objectは画面単位のUI操作を管理するレイヤーであり、
+DOM操作およびセレクタ管理を担当します。
+
+詳細なテストアーキテクチャ全体については
+「テストアーキテクチャ（Flow / Page Object / Fixture）」を参照してください。
 
 ```mermaid
 flowchart TD
@@ -19,20 +23,18 @@ Spec --> Flow --> Page --> DOM
 
 ---
 
-## ■役割
+## ■目的
 
-Page Objectは以下の責務を持ちます。
-
-- UI操作の実装
-- セレクタ管理
-- DOM操作の集約
-- 画面単位の操作提供
+- UI操作を画面単位で管理する
+- セレクタを一元管理する
+- UI変更時の影響を局所化する
+- Flow層へ再利用可能な操作を提供する
 
 ---
 
 ## ■構成
 
-本プロジェクトでは以下のPage Objectおよび共通Componentを実装しています。
+本プロジェクトでは以下のPageおよび共通Componentを実装しています。
 
 - LoginPage
 - InventoryPage
@@ -43,49 +45,16 @@ Page Objectは以下の責務を持ちます。
 
 ---
 
-## ■各Page Objectの責務
+## ■LoginPage
 
-### LoginPage
+ログイン画面操作を担当します。
+
+### ■責務
 
 - ユーザー名入力
 - パスワード入力
 - ログイン実行
 - エラー表示取得
-
-### InventoryPage
-
-- 商品追加
-- 商品選択
-- 商品一覧取得
-
-### CartPage
-
-- カート内容確認
-- 商品削除
-- Checkout開始
-
-### CheckoutPage
-
-- 購入者情報入力
-- 購入確認
-- 完了画面操作
-
-### HeaderComponent
-
-- カートバッジ取得
-- メニュー表示
-- 共通ナビゲーション操作
-
-### MenuPage
-
-- ログアウト操作
-- メニュー制御
-
----
-
-## ■実装例
-
-Page Objectでは、画面単位のUI操作をメソッドとして提供します。
 
 ```ts
 export class LoginPage {
@@ -117,11 +86,80 @@ export class LoginPage {
 
 ---
 
-## ■設計上のポイント
+## ■InventoryPage
 
-- Flow Layerからのみ利用する
-- 業務ロジックは持たない
-- DOM操作とセレクタ管理に責務を限定する
+商品一覧画面を担当します。
+
+### ■責務
+
+- 商品追加
+- 商品選択
+- 商品一覧取得
+
+---
+
+## ■CartPage
+
+カート画面を担当します。
+
+### ■責務
+
+- カート内容確認
+- 商品削除
+- Checkout開始
+
+---
+
+## ■CheckoutPage
+
+Checkout画面を担当します。
+
+### ■責務
+
+- 購入者情報入力
+- 購入確認
+- 完了画面操作
+
+---
+
+## ■HeaderComponent
+
+共通ヘッダーを担当します。
+
+### ■責務
+
+- カートバッジ取得
+- メニュー表示
+- 共通ナビゲーション操作
+
+---
+
+## ■MenuPage
+
+サイドメニューを担当します。
+
+### ■責務
+
+- ログアウト操作
+- メニュー制御
+
+---
+
+## ■Page Objectの特徴
+
+- UIセレクタを保持する
+- DOM操作を担当する
+- 業務ロジックを持たない
+- 単一画面の責務に限定する
+
+---
+
+## ■Flow Layerとの関係
+
+Flow Layerは複数のPage Objectを組み合わせて業務フローを構成します。
+
+Page Objectは画面単位のUI操作のみを提供し、
+業務ロジックは保持しません。
 
 ```mermaid
 flowchart LR
@@ -135,16 +173,9 @@ Flow --> Page --> Selector
 
 ---
 
-## ■関連ページ
+## ■補足
 
-- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
-- [[Flow Layer設計]]
-- [[テスト設計方針（詳細設計）]]
+Page ObjectはUI操作を担当する最小単位のレイヤーです。
 
----
-
-## ■まとめ
-
-Page Objectは、画面単位のUI操作とセレクタ管理を担うレイヤーです。
-
-DOM操作をPage Objectへ集約することで、Flow Layerは業務フローの実装に集中し、責務を明確に分離しています。
+Flow Layerとの責務分離やアーキテクチャ全体については、
+「テストアーキテクチャ（Flow / Page Object / Fixture）」を参照してください。
