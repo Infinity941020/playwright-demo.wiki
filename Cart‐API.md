@@ -118,32 +118,16 @@ HTTPレベルでのレスポンス検証を行います。
 
 ---
 
-## ■ MSW設計
+## ■ MSW構成
 
-Cart APIはMSWにより完全Mock化されています。
+本APIはMSWによりMock化されています。
 
-### ■ handler責務
+- handler：cartHandlers.ts
+- server：server.ts
+- setup：msw.setup.ts
 
-- cartHandlers.ts
-  - Cart追加
-  - 一覧取得
-  - 削除処理
-
----
-
-### ■ server統合
-
-- server.ts
-  - handler統合管理
-
----
-
-### ■ setup制御
-
-- msw.setup.ts
-  - lifecycle制御
-
-MSWはCart状態の初期化・追加・削除を制御し、状態ベーステストの再現性を担保しています。
+MSWの設計・ライフサイクル・共通構成については
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
 
 ---
 
@@ -163,12 +147,14 @@ MSWはCart状態の初期化・追加・削除を制御し、状態ベーステ�
 Cart APIは以下の2層構造で実行されています。
 
 #### ■ apiHelper
+
 - HTTPリクエスト実行層
 - endpoint統一（cart/add / cart/get / cart/delete）
 - request処理の共通化
 - MSW / ReqRes差異吸収
 
 #### ■ Fixture
+
 - Cart APIの業務インターフェース層
 - add / get / delete の操作抽象化
 - テストコードからHTTP詳細を完全排除
