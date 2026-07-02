@@ -21,7 +21,7 @@ UIテストにおける画面操作・状態管理・UI検証の構造を定義�
 
 - [[Flow Layer設計]]
 - [[Page Object設計]]
-- [[Fixture storageState設計]]
+- [[Fixture   storageState設計]]
 - [[UI Assertions設計]]
 
 ---
@@ -44,7 +44,7 @@ APIテストにおける契約検証・レスポンス検証・構造保証を�
 - [[MSW（Mock Service Worker）構成設計]]
 - [[Visual Regression Testing]]
 - [[Utility Layer（共通処理レイヤー）]]
-- [[フォルダ構成 ディレクトリ設計]]
+- [[フォルダ構成   ディレクトリ設計]]
 
 ---
 
