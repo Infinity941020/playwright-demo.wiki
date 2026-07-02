@@ -1,39 +1,26 @@
+# Flow Layer設計
+
 ## ■概要
 
-本プロジェクトでは、
-業務操作単位の抽象化レイヤーとして
-Flow Layerを導入しています。
+本ページでは、本プロジェクトで採用しているFlow Layerの役割と構成について説明します。
 
-Flow Layerは、
-Spec層とPage Object層の中間に位置し、
-UI操作を隠蔽した業務フローを提供します。
-
----
-
-## ■目的
-
-- UI操作の隠蔽
-- 業務フロー単位の抽象化
-- Spec層の可読性向上
-- 保守性向上
-- UI変更影響の局所化
+Flow Layerは、Spec層とPage Object層の中間に位置し、複数のUI操作を業務フローとしてまとめる責務を担います。
 
 ---
 
 ## ■役割
 
-Flow Layerは以下責務を持ちます。
+Flow Layerは以下の責務を持ちます。
 
-- Page Object統合
-- 業務操作抽象化
-- シナリオ操作提供
-- テストフロー共通化
+- 業務フロー単位の操作を提供
+- 複数のPage Objectを組み合わせた処理の実装
+- Spec層への業務操作インターフェースの提供
 
 ---
 
 ## ■構成
 
-本プロジェクトでは以下Flowを実装しています。
+本プロジェクトでは以下のFlowを実装しています。
 
 - LoginFlow
 - CartFlow
@@ -52,55 +39,41 @@ Spec --> Flow --> Page
 
 ---
 
-## ■LoginFlow
+## ■各Flowの責務
 
-ログイン業務操作を担当します。
-
-### ■責務
+### LoginFlow
 
 - ログインページ表示
 - ユーザー入力
 - ログイン実行
 
----
-
-## ■CartFlow
-
-カート操作を担当します。
-
-### ■責務
+### CartFlow
 
 - 商品追加
 - 商品削除
-- カート遷移
+- カート画面遷移
 - カート状態変更
 
----
-
-## ■CheckoutFlow
-
-購入フロー操作を担当します。
-
-### ■責務
+### CheckoutFlow
 
 - Checkout開始
 - 購入者情報入力
 - 購入確認
 - 購入完了
 - 入力エラー制御
-- キャンセル遷移制御
+- キャンセル遷移
+
+### LogoutFlow
+
+- メニュー操作
+- ログアウト実行
+- セッション終了
 
 ---
 
-## ■LogoutFlow
+## ■実装例
 
-ログアウト処理を担当します。
-
-### ■責務
-
-- メニュー操作
-- セッション終了
-- ログアウト実行
+Flow Layerでは、複数のPage Object操作をまとめて1つの業務操作として提供します。
 
 ```ts
 import { LoginPage } from '../pages/LoginPage';
@@ -121,66 +94,34 @@ export class LogoutFlow {
 
 ---
 
-## ■Flow Layerの特徴
+## ■設計上のポイント
 
-- UIセレクタを持たない
-- DOM操作を直接扱わない
-- 業務操作単位で構成
-- Page Objectのみを利用
-- Spec層とPage Object層の責務を分離する
-
----
-
-## ■Flow Layer採用理由
-
-Flow Layerを導入することで、
-Spec層は業務シナリオの記述に集中できます。
-
-UI変更が発生した場合も、
-FlowおよびPage Object側で吸収できるため、
-テストケースへの影響を最小化できます。
-
-また、複数画面を跨ぐ業務フローを共通化することで、
-重複コードの削減と保守性向上を実現しています。
-
----
-
-## ■Spec層との関係
-
-Spec層は
-Flow Layerのみを利用します。
-
-これにより、
-Spec層からUI依存を完全分離しています。
+- Spec層はFlow Layerのみを利用する
+- Flow LayerはPage Objectを組み合わせて業務フローを構成する
+- UI操作はPage Objectへ委譲し、自身ではDOM操作を持たない
 
 ```mermaid
 flowchart LR
 
-Scenario["業務シナリオ"]
-Flow["Flow操作"]
-UI["UI操作"]
+Scenario["Spec層"]
+Flow["Flow Layer"]
+Page["Page Object"]
 
-Scenario --> Flow --> UI
+Scenario --> Flow --> Page
 ```
 
 ---
 
-## ■設計思想
+## ■関連ページ
 
-- UI操作をSpecへ漏らさない
-- 業務単位で抽象化
-- Page責務を超えた操作統合
-- UI変更耐性向上
-- テスト可読性向上
+- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
+- [[Page Object設計]]
+- [[テスト設計方針（詳細設計）]]
 
 ---
 
-## ■補足
+## ■まとめ
 
-Flow Layerは、
-Spec層とPage Object層の橋渡しを行う
-業務フロー層として機能します。
+Flow Layerは、Spec層とPage Object層をつなぐ業務フロー層です。
 
-本プロジェクトでは、
-UI操作を直接テストへ記述せず、
-業務シナリオ単位で再利用可能なフローとして管理しています。
+UI操作を直接記述するのではなく、業務単位の操作としてまとめることで、Spec層はシナリオの記述に集中できる構成としています。
