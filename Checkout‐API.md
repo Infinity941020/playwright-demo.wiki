@@ -99,32 +99,16 @@ POST /api/checkout
 
 ---
 
-## ■ MSW設計
+## ■ MSW構成
 
-Checkout APIはMSWにより完全Mock化されています。
+本APIはMSWによりMock化されています。
 
-### ■ handler責務
+- handler：checkoutHandlers.ts
+- server：server.ts
+- setup：msw.setup.ts
 
-- checkoutHandlers.ts
-  - Checkout成功レスポンス
-  - Validation error制御
-  - レスポンス生成
-
----
-
-### ■ server統合
-
-- server.ts
-  - handler統合管理
-
----
-
-### ■ setup制御
-
-- msw.setup.ts
-  - lifecycle制御
-
-MSWはCheckoutの注文生成ロジックとバリデーションを制御し、業務フロー再現性を担保しています。
+MSWの設計・ライフサイクル・共通構成については
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
 
 ---
 
@@ -141,25 +125,28 @@ MSWはCheckoutの注文生成ロジックとバリデーションを制御し、
 
 ### ■ Assertion設計
 
-レスポンス検証は専用のassertion層で管理されています。
+レスポンス検証は専用のAssertion層で管理されています。
 
 本プロジェクトでは以下の検証レイヤーを分離しています。
 
-#### ■ assertion層
+#### ■ Assertion層
+
 - expect系の検証ロジック
 - HTTPステータス検証
 - レスポンス構造チェック
 
-#### ■ schema層
+#### ■ Schema層
+
 - レスポンス型定義
 - バリデーション（Zod等）
 - 構造契約保証
 
-#### ■ fixture / apiHelper層
+#### ■ Fixture / apiHelper層
+
 - API実行処理
 - リクエスト制御
 
-これにより「実行」と「検証」を完全分離しています。
+これにより、「実行」と「検証」を完全に分離しています。
 
 ---
 
