@@ -31,7 +31,7 @@ UIテストにおける画面操作・状態管理・UI検証の構造を定義�
 APIテストにおける契約検証・レスポンス検証・構造保証を定義します。
 
 - [[API Assertions設計]]
-- [[API Schema設計（Contract Type Validation）]]
+- [[API Schema設計（Contract   Type   Validation）]]
 - [[API Testing（補助検証レイヤー）]]
 
 ---
