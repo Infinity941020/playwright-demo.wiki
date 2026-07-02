@@ -73,7 +73,7 @@ export const handlers = [
 - 異常系：400 error
 
 → 詳細なAPI仕様・検証内容は
-「[[Login API仕様（APIテスト設計）]]」を参照。
+「[[Login‐API]]」を参照。
 
 ---
 
@@ -82,9 +82,6 @@ export const handlers = [
 - GET /api/users/:id
 - id=2 → 成功
 - その他 → 404
-
-→ 詳細なAPI仕様・検証内容は
-「[[User API仕様（APIテスト設計）]]」を参照。
 
 ---
 
@@ -95,7 +92,7 @@ export const handlers = [
 - DELETE /api/cart/:id
 
 → 詳細なAPI仕様・検証内容は
-「[[Cart API仕様（APIテスト設計）]]」を参照。
+「[[Cart‐API]]」を参照。
 
 ---
 
@@ -106,7 +103,7 @@ export const handlers = [
 - 異常系：400
 
 → 詳細なAPI仕様・検証内容は
-「[[Checkout API仕様（APIテスト設計）]]」を参照。
+「[[Checkout‐API]]」を参照。
 
 ---
 
@@ -118,7 +115,7 @@ export const handlers = [
 - 400：invalid request
 
 → 詳細なAPI仕様・検証内容は
-「[[Logout API仕様（APIテスト設計）]]」を参照。
+「[[Logout‐API]]」を参照。
 
 ---
 
