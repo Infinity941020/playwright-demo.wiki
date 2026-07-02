@@ -74,17 +74,16 @@ POST /api/login
 
 ---
 
-## ■ MSW利用
+## ■ MSW構成
 
-本APIではReqRes API仕様をベースに、MSWによるモック環境でHTTP契約を検証しています。
+本APIはMSWによりMock化されています。
 
-利用するMock Handler
+- handler：loginHandlers.ts
+- server：server.ts
+- setup：msw.setup.ts
 
-- loginHandlers.ts
-- userHandlers.ts
-
-MSW全体の構成・ライフサイクルについては、
-「MSW（Mock Service Worker）構成設計」を参照してください。
+MSWの設計・ライフサイクル・共通構成については
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
 
 ---
 
