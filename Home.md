@@ -68,28 +68,43 @@ UI / API / MSW を分離したテストアーキテクチャに基づき、保�
 ### ■ ① UI領域
 ユーザー操作および画面状態の検証
 
-- [[UI領域]]
+- [[UI Test Specifications]]
 
 ---
 
 ### ■ ② API領域
 HTTP契約およびレスポンス検証
 
-- [[API領域]]
+- [[API Test Specifications]]
 
 ---
 
 ### ■ ③ 設計基盤領域
-テスト設計ルール・アーキテクチャ定義
+テスト設計ルール・アーキテクチャ定義を集約した領域
 
-- [[設計基盤領域]]
+（以下の各設計ページ群で構成）
+- テスト設計方針（詳細設計）
+- テスト戦略（状態ベース設計）
+- テストケース設計
+- テストアーキテクチャ（Flow / Page Object / Fixture）
+- Flow Layer設計
+- Page Object設計
+- Fixture / storageState設計
+- UI Assertions設計
+- API Assertions設計
+- API Schema設計（Contract Type Validation）
+- API Test Specifications
+- Data-driven testing設計
+- Utility Layer（共通処理レイヤー）
+- Visual Regression Testing
+- フォルダ構成 ディレクトリ設計
 
 ---
 
 ### ■ ④ 実行基盤領域
-MSW・CI・テスト実行基盤
+テスト実行・モック・CI統合レイヤー
 
-- [[実行基盤領域]]
+- [[CI テスト設計]]
 
 ---
 
@@ -111,10 +126,10 @@ MSW・CI・テスト実行基盤
 - Logout仕様
 
 ### ■ API仕様
-- Login API仕様
-- Cart API仕様
-- Checkout API仕様
-- Logout API仕様
+- Login API仕様（APIテスト設計）
+- Cart API仕様（APIテスト設計）
+- Checkout API仕様（APIテスト設計）
+- Logout API仕様（APIテスト設計）
 
 ---
 
