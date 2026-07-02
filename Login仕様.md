@@ -65,10 +65,10 @@ https://www.saucedemo.com/
 設計方針およびアーキテクチャについては、以下を参照してください。
 
 - [[テスト設計方針（詳細設計）]]
-- [[テストアーキテクチャ]]
+- [[テストアーキテクチャ（Flow   Page Object   Fixture）]]
 - [[Flow Layer設計]]
 - [[Page Object設計]]
-- [[Fixture設計]]
+- [[Fixture   storageState設計]]
 
 ---
 
