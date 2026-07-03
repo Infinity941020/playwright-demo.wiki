@@ -1,3 +1,9 @@
+# CI設計（GitHub Actions Playwright運用）
+
+[[CI  テスト設計]]
+
+---
+
 ## ■概要
 
 本プロジェクトでは、
