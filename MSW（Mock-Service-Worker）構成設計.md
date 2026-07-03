@@ -190,7 +190,7 @@ Reset --> Close
 
 ### ■親ページ
 
-- [[APIテスト仕様まとめ（E2Eテスト設計）]]
+- [[API Test Specifications]]
 - [[CI   テスト設計]]
 
 ### ■API仕様
@@ -201,6 +201,7 @@ MSWを利用した各APIのHTTP契約検証については以下を参照して�
 - [[Cart API仕様（APIテスト設計）]]
 - [[Checkout API仕様（APIテスト設計）]]
 - [[Logout API仕様（APIテスト設計）]]
+
 ---
 
 ## ■設計思想
