@@ -1,13 +1,10 @@
 # Playwright E2E Test Wiki
-
 本Wikiは、ECサイト（SauceDemo）を対象としたE2E自動テストプロジェクトの設計・仕様を整理したものです。
-
 UI / API / MSW を分離したテストアーキテクチャに基づき、保守性と再利用性を重視した構成としています。
 
 ---
 
 ## ■ プロジェクト概要
-
 本プロジェクトは以下の構成でE2Eテストを実装しています。
 
 - Playwright + TypeScript によるE2E自動化
@@ -18,27 +15,7 @@ UI / API / MSW を分離したテストアーキテクチャに基づき、保�
 
 ---
 
-## ■ テスト構成
-
-### ■ UIテスト
-- Login（認証）
-- Cart（カート操作）
-- Checkout（購入フロー）
-- Logout（セッション終了）
-
-### ■ APIテスト
-- Login API
-- Cart API
-- Checkout API
-- Logout API
-
-### ■ その他
-- Visual Regression Test
-
----
-
 ## ■ テスト規模
-
 - UIテスト：90件（30シナリオ × 3ブラウザ）
 - APIテスト：19件
 - Visual Regression：6件
@@ -49,7 +26,6 @@ UI / API / MSW を分離したテストアーキテクチャに基づき、保�
 ---
 
 ## ■ 設計思想
-
 本プロジェクトでは以下の設計原則を採用しています。
 
 - UIとAPIの責務分離
@@ -62,7 +38,6 @@ UI / API / MSW を分離したテストアーキテクチャに基づき、保�
 ---
 
 ## ■ 全体構造（4領域）
-
 本プロジェクトは以下の4領域で構成されています。
 
 ### ■ ① UI領域
@@ -81,8 +56,8 @@ HTTP契約およびレスポンス検証
 
 ### ■ ③ 設計基盤領域
 テスト設計ルール・アーキテクチャ定義を集約した領域
-
 （以下の各設計ページ群で構成）
+
 - [[テスト設計方針（詳細設計）]]
 - [[テスト戦略（状態ベース設計）]]
 - [[テストケース設計]]
@@ -93,7 +68,6 @@ HTTP契約およびレスポンス検証
 - [[UI Assertions設計]]
 - [[API Assertions設計]]
 - [[API Schema設計（Contract / Type / Validation）]]
-- [[API Test Specifications]]
 - [[Data‐driven testing設計]]
 - [[Utility Layer（共通処理レイヤー）]]
 - [[Visual Regression Testing]]
@@ -109,7 +83,6 @@ HTTP契約およびレスポンス検証
 ---
 
 ## ■ テスト対象ドメイン
-
 - Login（認証）
 - Cart（状態管理）
 - Checkout（購入処理）
@@ -117,24 +90,7 @@ HTTP契約およびレスポンス検証
 
 ---
 
-## ■ ナビゲーション（仕様ページ）
-
-### ■ UI仕様
-- Login仕様
-- Cart仕様
-- Checkout仕様
-- Logout仕様
-
-### ■ API仕様
-- Login API仕様（APIテスト設計）
-- Cart API仕様（APIテスト設計）
-- Checkout API仕様（APIテスト設計）
-- Logout API仕様（APIテスト設計）
-
----
-
 ## ■ 本Wikiの目的
-
 本Wikiは以下を目的として構築されています。
 
 - E2Eテスト設計の可視化
