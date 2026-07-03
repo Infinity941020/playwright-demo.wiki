@@ -1,5 +1,9 @@
 # UI Assertions設計
 
+[[UI Test Specifications]]
+
+---
+
 ## ■ 概要
 
 本ページでは、本プロジェクトにおけるUI Assertionsレイヤーの設計方針について定義します。
@@ -149,11 +153,12 @@ UIテストは「操作」と「検証」を分離することで保守性を向
 
 ---
 
-## ■ 関連ページ
+## ■関連ページ
 
+* [[UI Test Specifications]]
 * [[Flow Layer設計]]
 * [[Page Object設計]]
-* [[テストアーキテクチャ（Flow   Page Object   Fixture）]]
+* [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 * [[テスト設計方針（詳細設計）]]
 
 ---
