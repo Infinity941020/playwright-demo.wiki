@@ -1,5 +1,9 @@
 # Login API仕様（APIテスト設計）
 
+[[API Test Specifications]]
+
+---
+
 ## ■ 概要
 
 本APIはECサイトにおける認証処理を対象としたAPIテストです。
@@ -163,4 +167,4 @@ Login APIは認証基盤を担う重要APIです。
 本APIはReqRes API仕様をベースに、MSWを利用してHTTP契約を再現しています。
 
 MSWの設計・ライフサイクル・共通構成については
-「MSW（Mock Service Worker）構成設計」を参照してください。
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
