@@ -1,5 +1,4 @@
 # ■Fixture / storageState設計
-
 [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 
 ---
@@ -37,12 +36,10 @@ Fixtureを利用することで、
 
 ```mermaid
 flowchart TD
-
 Spec["Spec Test"]
 Fixture["loginFixture"]
 Login["Login処理"]
 Page["loggedPage"]
-
 Spec --> Fixture --> Login --> Page
 ```
 
@@ -70,9 +67,7 @@ loggedPageを利用することで
 test(
   '商品追加できること',
   async ({ loggedPage }) => {
-
     await loggedPage.goto('/inventory.html');
-
     // test logic
   }
 );
@@ -83,87 +78,52 @@ test(
 ## ■auth.setup.ts
 
 認証準備用setupファイル。
-
 storageState利用時の
 認証状態生成処理を担当します。
+
+```ts
+import { test as setup } from '@playwright/test';
+
+setup('authenticate', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#user-name', 'standard_user');
+  await page.fill('#password', 'secret_sauce');
+  await page.click('#login-button');
+
+  await page.context().storageState({
+    path: 'playwright/.auth/user.json'
+  });
+});
+```
 
 ---
 
 ## ■storageState対応
 
-本プロジェクトは、
-storageStateによる認証状態永続化へ
-拡張可能な構成を採用しています。
+本プロジェクトの認証処理は、現時点では
+loginFixture.tsによるテスト実行時ログイン方式を主軸としています。
 
-これにより、
+storageStateによる認証状態の永続化・再利用は、
+auth.setup.tsとして構成上は組み込み済みですが、
+全テストへの適用は今後の拡張候補です。
+
+将来的にstorageStateを全面採用することで、
 ログイン処理を毎回実行せず、
-認証済み状態を再利用可能です。
+認証済み状態を再利用可能にすることを想定しています。
 
 ```mermaid
 flowchart TD
-
 Setup["auth.setup.ts"]
 Auth["認証実行"]
 State["storageState保存"]
 Test["Playwright Test"]
-
 Setup --> Auth --> State --> Test
 ```
 
 ---
 
-## ■Fixture利用目的
-
-Fixtureを利用することで、
-以下を実現しています。
-
-- 認証処理共通化
-- Arrange処理削減
-- テスト独立性維持
-- 実行時間短縮
-- 保守性向上
-
----
-
-## ■Fixture採用理由
-
-Fixtureを採用することで、
-認証処理や共通前処理をテストコードから分離できます。
-
-これにより、Spec層は業務シナリオの記述に集中でき、
-テストケースごとの重複実装を削減できます。
-
-また、認証処理を一元管理することで、
-保守性・再利用性・実行効率の向上を実現しています。
-
----
-
 ## ■設計思想
 
-- Spec層へ認証処理を書かない
-- ログイン処理をFixtureへ集約
-- テストごとの前処理差分を最小化
-- storageState対応可能な構造維持
-- CI環境でも同一動作を保証
+Fixtureは、認証処理や共通前処理をテストコードから分離するために採用しています。
 
----
-
-## ■補足
-
-Fixtureは、
-Flow Layerとは異なる前処理共有レイヤーとして設計しています。
-
-Flow Layerが業務操作を担当するのに対し、
-Fixtureは認証状態管理や共通前処理を担当します。
-
-本プロジェクトでは両者の責務を分離することで、
-テストコードの可読性・保守性・再利用性を向上させています。
-
----
-
-## ■関連ページ
-
-- [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
-- [[Flow Layer設計]]
-- [[Page Object設計]]
-- [[CI   テスト設計]]
+-
