@@ -94,7 +94,7 @@ HTTP契約およびレスポンス検証
 - [[API Assertions設計]]
 - [[API Schema設計（Contract / Type / Validation）]]
 - [[API Test Specifications]]
-- [[Data-driven testing設計]]
+- [[Data‐driven testing設計]]
 - [[Utility Layer（共通処理レイヤー）]]
 - [[Visual Regression Testing]]
 - [[フォルダ構成 / ディレクトリ設計]]
