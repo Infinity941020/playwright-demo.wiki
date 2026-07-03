@@ -136,10 +136,14 @@ APIレスポンスのスキーマおよび型定義を管理します。
 
 ---
 
-## ■補足
+## ■関連ページ
 
-各レイヤーの詳細な設計については、それぞれの設計ページを参照してください。
+### ■親ページ
 
-- API Assertions設計
-- UI Assertions設計
-- API Schema設計
+- [[CI   テスト設計]]
+
+### ■関連設計
+
+- [[API Assertions設計]]
+- [[UI Assertions設計]]
+- [[API Schema設計（Contract   Type   Validation）]]
