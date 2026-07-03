@@ -27,10 +27,12 @@ Data-driven testingを採用しています。
 
 主にCheckout系テストで利用しています。
 
-- checkout-success
-- checkout-failure
-- checkout-cancel
+- checkout-success（正常購入パターン）
+- checkout-failure（入力バリデーションパターン）
+- checkout-cancel（途中離脱パターン）
 - checkoutData.ts（入力データ管理）
+
+下記コード例は checkout-failure に該当するデータケースの一部（正常購入・郵便番号未入力）を示しています。
 
 ---
 
@@ -45,12 +47,10 @@ Data-driven testingを採用しています。
 
 ```mermaid
 flowchart TD
-
 Data["checkoutData.ts"]
 Cases["テストケース配列"]
 Loop["for ... of"]
 Spec["Spec（テスト実行）"]
-
 Data --> Cases --> Loop --> Spec
 ```
 
@@ -97,30 +97,25 @@ for ... of により複数ケースを生成しています。
 
 ```ts
 for (const testCase of checkoutTestCases) {
-
   test(testCase.name, async ({ loggedPage }) => {
-
     await executeCheckout(
       loggedPage,
       testCase.input
     );
-
   });
 }
 ```
 
 ---
 
-## ■利用目的
+## ■適用範囲の考え方
 
-Data-driven testingにより、
-以下を実現しています。
+Data-driven testingは、入力パターンが多く、
+かつケースが機械的に増減しやすいCheckout系（特にバリデーション・離脱パターン）を優先して適用しています。
 
-- ケース追加容易化
-- テストコード簡略化
-- 入力値責務分離
-- パターン管理統一
-- テスト保守性向上
+Login異常系のように入力パターンが少なく、
+1件ごとの検証意図が異なるケースについては、
+配列化による可読性の低下を避けるため、個別テストとして実装しています。
 
 ---
 
@@ -138,7 +133,7 @@ Data-driven testingにより、
 
 本ページでは、繰り返しパターンの多いテストに対するData-driven testingの設計について説明しました。
 
-テストロジックとデータを分離し、checkoutData.tsを中心としたデータ駆動構造により、  
+テストロジックとデータを分離し、checkoutData.tsを中心としたデータ駆動構造により、
 ケース追加時の変更影響を局所化し、保守性と拡張性を向上させています。
 
 ---
@@ -147,3 +142,4 @@ Data-driven testingにより、
 
 - [[テスト設計方針（詳細設計）]]
 - [[テストケース設計]]
+- [[Checkout仕様]]
