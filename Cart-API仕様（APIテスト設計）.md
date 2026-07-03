@@ -1,5 +1,9 @@
 # Cart API仕様（APIテスト設計）
 
+[[API Test Specifications]]
+
+---
+
 ## ■ 概要
 
 本APIはECサイトにおけるカート操作機能を対象としたAPIテストです。
@@ -202,3 +206,6 @@ Cart APIはECサイト状態管理の中核を担います。
 ## ■ 補足
 
 本APIはMSW Mock構成で動作しています。
+
+MSWの設計・ライフサイクル・共通構成については
+「[[MSW（Mock Service Worker）構成設計]]」を参照してください。
