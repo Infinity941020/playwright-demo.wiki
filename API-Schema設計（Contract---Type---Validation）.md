@@ -1,5 +1,9 @@
 # API Schema設計（Contract / Type / Validation）
 
+[[API Test Specifications]]
+
+---
+
 ## ■概要
 
 本プロジェクトでは、APIレスポンスの構造保証および契約テストのために
@@ -100,3 +104,12 @@ API実行をapiHelper、
 
 これにより、API仕様変更時の影響範囲を局所化し、
 CI環境において安定したAPI契約テストを実現しています。
+
+---
+
+## ■関連ページ
+
+- [[API Test Specifications]]
+- [[API Assertions設計]]
+- [[Utility Layer（共通処理レイヤー）]]
+- [[MSW（Mock Service Worker）構成設計]]
