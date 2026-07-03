@@ -1,5 +1,9 @@
 # Logout仕様（E2Eテスト設計）
 
+[[UI Test Specifications]]
+
+---
+
 ## ■ 概要
 
 本テストはECサイトにおけるログアウト機能のE2Eテストです。
