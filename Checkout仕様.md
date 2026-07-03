@@ -1,5 +1,9 @@
 # Checkout仕様（E2Eテスト設計）
 
+[[UI Test Specifications]]
+
+---
+
 ## ■ 概要
 
 Checkout機能はECサイトにおける購入フローを再現したE2Eテスト対象です。
