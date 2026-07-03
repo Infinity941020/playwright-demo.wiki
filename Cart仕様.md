@@ -1,5 +1,9 @@
 # Cart仕様（E2Eテスト設計）
 
+[[UI Test Specifications]]
+
+---
+
 ## ■ 概要
 
 本テストはECサイトにおけるカート機能のE2Eテストです。
