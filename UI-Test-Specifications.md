@@ -33,7 +33,7 @@
 - [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 - [[Flow Layer設計]]
 - [[Page Object設計]]
-- [[Fixture storageState設計]]
+- [[Fixture   storageState設計]]
 
 ---
 
