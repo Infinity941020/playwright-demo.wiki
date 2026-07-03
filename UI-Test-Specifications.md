@@ -1,6 +1,10 @@
 # UI Test Specifications
 
-本セクションでは、UI E2Eテスト仕様および  
+[[Home]]
+
+---
+
+本セクションでは、UI E2Eテスト仕様および
 共通設計を管理します。
 
 ---
@@ -29,7 +33,7 @@
 - [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 - [[Flow Layer設計]]
 - [[Page Object設計]]
-- [[Fixture / storageState設計]]
+- [[Fixture storageState設計]]
 
 ---
 
