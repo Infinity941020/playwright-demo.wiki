@@ -1,5 +1,9 @@
 # API Assertions設計
 
+[[API Test Specifications]]
+
+---
+
 ## ■概要
 
 本ページでは、本プロジェクトにおけるAPI Assertion Layerの役割と責務について説明します。
@@ -168,8 +172,8 @@ test('Cart追加が成功すること', async () => {
 
 ---
 
-## ■補足
+## ■関連ページ
 
-APIテスト全体の構成や設計思想については、「API Test Specifications」を参照してください。
-
-Schemaとの連携については、「API Schema設計」を参照してください。
+- [[API Test Specifications]]
+- [[API Schema設計（Contract / Type / Validation）]]
+- [[Utility Layer（共通処理レイヤー）]]
