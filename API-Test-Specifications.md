@@ -1,5 +1,9 @@
 # APIテスト仕様まとめ（E2Eテスト設計）
 
+[[Home]]
+
+---
+
 本WikiはECサイト（SauceDemo）におけるAPIテスト仕様の全体設計をまとめたものです。
 
 本プロジェクトにおけるAPIテストは、UI E2Eテストとは完全に分離されており、  
@@ -20,10 +24,10 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 
 本プロジェクトでは以下APIを対象としています。
 
-- [[Login‐API]]
-- [[Cart‐API]]
-- [[Checkout‐API]]
-- [[Logout‐API]]
+- [[Login API仕様（APIテスト設計）]]
+- [[Cart API仕様（APIテスト設計）]]
+- [[Checkout API仕様（APIテスト設計）]]
+- [[Logout API仕様（APIテスト設計）]]
 
 ---
 
