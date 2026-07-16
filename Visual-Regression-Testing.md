@@ -33,6 +33,9 @@ Visual Regression Testingは機能テストではなく、UIレイアウトや�
 * Checkout Step Two（確認画面）
 * Checkout Complete（完了画面）
 
+購入フローの主要導線（Login〜Checkout完了）を優先的に対象としており、
+Logout後のログイン画面は初回Loginと同一画面のため対象外としています。
+
 ---
 
 ## 実行方法
@@ -127,9 +130,7 @@ Visual Regression TestingはCI（GitHub Actions / Ubuntu環境）を正とし、
 
 CIを最終的な判定基準とし、ローカル環境の結果は参考情報として扱います。
 
-## CIとローカルの関係（図）
-
-Visual Regression Testingにおける実行環境と判定基準の関係を示します。
+Visual Regression Testingにおける実行環境と判定基準の関係を示すと、以下の通りです。
 
 ```mermaid
 flowchart TD
