@@ -1,5 +1,4 @@
 # Logout API仕様（APIテスト設計）
-
 [[API Test Specifications]]
 
 ---
@@ -91,6 +90,9 @@ POST /api/logout
 - 未認証ログアウト
 - 不正リクエスト
 
+正常系・未認証系・異常系の3観点を最小構成で押さえており、
+UI版（Logout仕様）では扱っていない未認証系の検証も含まれています。
+
 ---
 
 ## ■ MSW構成
@@ -108,57 +110,15 @@ MSWの設計・ライフサイクル・共通構成については
 
 ## ■ 設計思想
 
-### ■ APIテスト分離設計
-
 本APIテストはUIテストとは完全分離されています。
 
 - UI：画面遷移検証
 - API：HTTP契約検証
 
----
+Logout APIは「認証状態の終了操作」としてFixture経由で扱っており、
+apiHelperによるHTTP実行とSchema層によるレスポンス整合性管理を組み合わせています。
 
-### ■ Helper / Fixture設計
-
-Logout APIは以下の2層構造で管理されています。
-
-#### ■ apiHelper
-
-- HTTPリクエスト実行層
-- POST /api/logout の実行制御
-- Authorization header付与対応
-- 低レイヤ通信処理の統一
-
-#### ■ Fixture
-
-- Logoutの業務インターフェース層
-- ログアウト処理の抽象化
-- 認証状態を意識したAPI操作
-- テストコードからHTTP詳細を排除
-
-Logout APIは「認証状態の終了操作」としてFixture経由で扱います。
-
----
-
-### ■ Schema設計
-
-レスポンス構造はschemaで管理しています。
-
-- 型定義
-- バリデーション
-- レスポンス整合性維持
-
----
-
-### ■ テスト設計方針
-
-本テストでは「HTTP契約」を検証対象としています。
-
-例：
-
-- status code
-- success返却
-- unauthorized返却
-- error返却
+各層の詳細構成については [[API Test Specifications]] を参照してください。
 
 ---
 
