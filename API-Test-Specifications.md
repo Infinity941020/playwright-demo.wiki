@@ -1,146 +1,185 @@
-# APIテスト仕様まとめ（E2Eテスト設計）
-[[Home]]
+# API Assertions設計
+[[API Test Specifications]]
 
 ---
 
-本WikiはECサイト（SauceDemo）におけるAPIテスト仕様の全体設計をまとめたものです。
+## ■概要
 
-本プロジェクトにおけるAPIテストは、UI E2Eテストとは完全に分離されており、
-HTTP契約（Contract）の検証を目的としたテストレイヤーとして設計されています。
-
----
-
-## ■ APIテストの位置づけ
-
-APIテストはUIテストの代替ではなく、補助検証レイヤーとして機能します。
-
-- UI：ユーザー操作・画面状態の検証
-- API：HTTP契約・レスポンス構造の検証
+本ページでは、本プロジェクトにおけるAPI Assertion Layerの役割と責務について説明します。
+API Assertion Layerは、APIレスポンスの検証を担当する専用レイヤーです。
+API実行処理と検証処理を分離することで、テストコードの可読性と保守性を向上させています。
 
 ---
 
-## ■ APIテスト対象
+## ■目的
 
-本プロジェクトでは以下APIを対象としています。
-
-- [[Login API仕様（APIテスト設計）]]
-- [[Cart API仕様（APIテスト設計）]]
-- [[Checkout API仕様（APIテスト設計）]]
-- [[Logout API仕様（APIテスト設計）]]
+- APIレスポンス検証を集約する
+- Spec層から検証処理を分離する
+- API契約検証を共通化する
+- 検証ロジックの再利用性を向上させる
 
 ---
 
-## ■ API設計レイヤー
+## ■役割
 
-本APIテストは以下の責務分離構造で構成されています。
+API Assertion Layerは以下を担当します。
 
-- Spec層：テストシナリオ（業務検証）
-- Fixture層：業務フロー用APIインターフェース（テスト用抽象化レイヤー）
-- apiHelper層：HTTPリクエスト実行の統一レイヤー
-- MSW / ReqRes層：API実体（Mock / 外部API）
-- Schema層：レスポンス型定義およびAPI契約検証レイヤー
+- Status Code検証
+- Response Body検証
+- Successレスポンス検証
+- Errorレスポンス検証
+- API契約検証
+
+---
+
+## ■構成
+
+本プロジェクトでは以下Assertionsを実装しています。
+
+- loginAssertions.ts
+- cartAssertions.ts
+- checkoutAssertions.ts
+- logoutAssertions.ts
+- userAssertions.ts
+- commonAssertions.ts
 
 ```mermaid
 flowchart TD
+Spec["Spec層"]
+Helper["apiHelper"]
 
-Spec["Spec層<br>（APIテストケース）"]
+subgraph Assertion["API Assertions"]
+Login["loginAssertions"]
+Cart["cartAssertions"]
+Checkout["checkoutAssertions"]
+Logout["logoutAssertions"]
+User["userAssertions"]
+Common["commonAssertions"]
+end
 
-Fixture["Fixture層<br>（業務APIインターフェース）"]
+Schema["Schema"]
 
-APIHelper["apiHelper層<br>（HTTP実行統一レイヤー）"]
-
-Assert["Assertion層<br>（レスポンス検証）"]
-
-Schema["Schema層<br>（型・構造定義）"]
-
-MSW["MSW Mock Layer<br>（HTTPモック制御）"]
-
-Backend["Backend API<br>（契約対象）"]
-
-Spec --> Fixture
-Fixture --> APIHelper
-APIHelper --> MSW
-APIHelper --> Assert
-APIHelper --> Schema
-MSW --> Backend
+Spec --> Helper
+Helper --> Assertion
+Assertion --> Schema
 ```
 
 ---
 
-## ■ APIテスト設計思想
+## ■loginAssertions
 
-本APIテストは以下の設計思想に基づいています。
+Login APIレスポンスを検証します。
 
-- UIテストと完全分離
-- HTTP契約検証に特化
-- ビジネスロジックは扱わない
-- MSWによる外部依存排除
-- CI環境でも同一結果を保証する構成
+### ■責務
 
----
-
-## ■ MSWとの関係
-
-MSWはAPIテストにおけるMock制御レイヤーとして動作します。
-
-- リクエストのインターセプト
-- 成功・失敗・異常系レスポンス制御
-- CI環境での安定化
-- 外部API依存の排除
-
-MSWの設計・ライフサイクル・共通構成については
-[[MSW（Mock Service Worker）構成設計]] を参照してください。
+- ログイン成功
+- ログイン失敗
+- Token存在確認
+- Status Code確認
 
 ---
 
-## ■ API構成内訳
+## ■cartAssertions
 
-本プロジェクトのAPIは以下の2系統で構成されています。
+Cart APIレスポンスを検証します。
 
-### ■ 外部API（ReqRes）
+### ■責務
 
-- Login API
-- User API
-
-### ■ Mock API（MSW）
-
-- Cart API
-- Checkout API
-- Logout API
-
-※本構成はテスト専用環境（ReqRes / MSW）を前提とした設計であり、本番API構成とは異なります。
+- 商品追加
+- 商品削除
+- Cart一覧
+- レスポンス整合性
 
 ---
 
-## ■ テスト観点
+## ■checkoutAssertions
 
-APIテストでは以下を検証対象とします。
+Checkout APIレスポンスを検証します。
 
-- HTTP status code
-- response body構造
-- success / errorフォーマット
-- 必須フィールドの存在
-- schema整合性
+### ■責務
 
----
-
-## ■ 設計ルール
-
-- UIとAPIの責務を混同しない
-- Spec層にロジックを持たせない
-- API実行はFixture or apiHelperに集約する
-- MSWで外部通信を完全制御する
-- レスポンスベースで検証を行う
+- Checkout成功
+- 必須項目エラー
+- エラーレスポンス
+- 購入完了レスポンス
 
 ---
 
-## ■ 関連ページ
+## ■logoutAssertions
 
-- [[API Schema設計（Contract   Type   Validation）]]
-- [[API Assertions設計]]
+Logout APIレスポンスを検証します。
+
+### ■責務
+
+- ログアウト成功
+- 未認証エラー
+- 異常系レスポンス
 
 ---
 
-## ■ 補足
+## ■userAssertions
 
-本APIテスト構成はMSWを活用した完全モック設計を前提としています。
+User APIレスポンスを検証します。
+
+### ■責務
+
+- ユーザー情報取得
+- レスポンス項目確認
+- 存在しないユーザー確認
+
+---
+
+## ■commonAssertions
+
+API共通の検証処理を担当します。
+
+### ■責務
+
+- Status Code検証
+- Success判定
+- Error判定
+- 共通レスポンス検証
+
+---
+
+## ■API Assertion Layerの特徴
+
+- HTTP通信は実行しない
+- APIレスポンスの検証のみを担当する
+- API Helperから受け取ったレスポンスを検証する
+
+---
+
+## ■Spec層との関係
+
+Spec層はAPI Helperで取得したレスポンスを
+Assertion Layerへ渡して検証します。
+
+```ts
+import { validateCartCreated } from '../utils/apiAssertions/cartAssertions';
+test('Cart追加が成功すること', async () => {
+  const response = await executeAddCartApi(
+    request,
+    {
+      productId: 1,
+      quantity: 1
+    }
+  );
+  validateCartCreated(response);
+});
+```
+
+---
+
+## ■関連ページ
+
+- [[API Test Specifications]]
+- [[API Schema設計（Contract / Type / Validation）]]
+- [[Utility Layer（共通処理レイヤー）]]
+
+---
+
+## ■まとめ
+
+本ページでは、API Assertion Layerの役割と責務について説明しました。
+APIテスト全体の設計については「[[API Test Specifications]]」、レスポンス構造の設計については「[[API Schema設計（Contract / Type / Validation）]]」、Utility Layer全体の構成については「[[Utility Layer（共通処理レイヤー）]]」を参照してください。
