@@ -83,6 +83,9 @@ export const handlers = [
 - id=2 → 成功
 - その他 → 404
 
+→ User APIはAPI Test Specificationsの対象一覧には含まれない、
+Login API仕様の認証確認で内部的に利用される補助APIです。
+
 ---
 
 ### ■cartHandlers
