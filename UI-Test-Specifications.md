@@ -1,5 +1,4 @@
 # UI Test Specifications
-
 [[Home]]
 
 ---
@@ -30,6 +29,9 @@
 
 ### ■ UIアーキテクチャ
 
+責務分離構成(Spec / Flow / Page Object / Fixture)の詳細は
+[[テストアーキテクチャ（Flow / Page Object / Fixture）]] を参照してください。
+
 - [[テストアーキテクチャ（Flow / Page Object / Fixture）]]
 - [[Flow Layer設計]]
 - [[Page Object設計]]
@@ -47,42 +49,3 @@
 
 - [[Data‐driven testing設計]]
 - [[Visual Regression Testing]]
-
----
-
-## ■ UIテストアーキテクチャ
-
-本プロジェクトのUIテストは、Spec / Flow / Page Object / Fixture を責務分離した構成を採用しています。
-
-Spec層は業務シナリオのみを管理し、UI操作はFlowおよびPage Objectへ委譲しています。
-
-また、Fixtureによって認証状態や共通前処理を管理することで、テストの再利用性と保守性を向上させています。
-
-```mermaid
-flowchart TD
-
-Fixture["Fixture<br/>認証状態管理"]
-
-Spec["Spec<br/>業務シナリオ"]
-
-Flow["Flow Layer<br/>業務フロー"]
-
-Page["Page Object<br/>UI操作"]
-
-Browser["Browser / UI"]
-
-Fixture --> Spec
-Spec --> Flow
-Flow --> Page
-Page --> Browser
-```
-
----
-
-## ■ 設計方針
-
-- 状態変化ベース検証
-- Page Object Model採用
-- Flowによる業務シナリオ抽象化
-- UI責務とAPI責務の分離
-- 保守性・再利用性重視
