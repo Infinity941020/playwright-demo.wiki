@@ -1,11 +1,12 @@
 # Utility Layer（共通処理レイヤー）
+[[CI   テスト設計]]
+
+---
 
 ## ■概要
 
 本ページでは、本プロジェクトにおけるUtility Layerの構成と役割について説明します。
-
 Utility Layerは、API制御・検証・データ構造管理・補助処理などを責務ごとに分離した共通基盤です。
-
 Spec層およびFlow層から利用され、テストコードの重複を防ぐ役割を担います。
 
 ---
@@ -32,22 +33,17 @@ Spec層およびFlow層から利用され、テストコードの重複を防ぐ
 
 ```mermaid
 flowchart TD
-
 Spec["Spec層"]
 Flow["Flow層"]
-
 Utils["Utility Layer"]
-
 API["api"]
 ApiAssert["apiAssertions"]
 UiAssert["uiAssertions"]
 Schema["schema"]
 Helper["helpers"]
 Urls["urls.ts"]
-
 Spec --> Utils
 Flow --> Utils
-
 Utils --> API
 Utils --> ApiAssert
 Utils --> UiAssert
@@ -72,7 +68,7 @@ APIリクエストの実行を担当します。
 
 ## ■apiAssertions（API検証層）
 
-APIレスポンスの検証を担当します。
+APIレスポンスの検証を担当します。（配置：utils/apiAssertions/）
 
 ### ■対象
 
@@ -87,7 +83,7 @@ APIレスポンスの検証を担当します。
 
 ## ■uiAssertions（UI検証層）
 
-UI状態および画面表示の検証を担当します。
+UI状態および画面表示の検証を担当します。（配置：utils/uiAssertions/）
 
 ### ■対象
 
@@ -96,6 +92,8 @@ UI状態および画面表示の検証を担当します。
 - cartBadgeAssertions.ts
 - checkoutAssertions.ts
 - logoutAssertions.ts
+
+※上記はapiAssertions配下のファイルとは別ディレクトリの別ファイルです。
 
 ---
 
