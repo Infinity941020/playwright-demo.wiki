@@ -1,5 +1,4 @@
 # API Schema設計（Contract / Type / Validation）
-
 [[API Test Specifications]]
 
 ---
@@ -45,6 +44,12 @@ Schema Layerは以下の責務を持ちます。
 - loginSchema.ts
 - userSchema.ts
 
+Cart / Checkout / Logout APIについては、レスポンス構造がシンプルかつ
+Assertion層（cartAssertions.ts等）でのレスポンス整合性検証で十分カバーできるため、
+現時点ではSchema定義の対象外としています。
+Login / Userは外部API（ReqRes）との契約を伴うため、
+型・構造の厳密な保証が特に重要と判断し、Schema定義の対象としています。
+
 ---
 
 ## ■SchemaとAssertionの違い
@@ -67,13 +72,9 @@ Schema Layerは以下の責務を持ちます。
 
 ```mermaid
 flowchart LR
-
 Spec["Spec"]
-
 ApiAssert["API Assertions"]
-
 Schema["Schema"]
-
 Spec --> ApiAssert
 ApiAssert --> Schema
 ```
