@@ -1,5 +1,4 @@
 # UI Assertions設計
-
 [[UI Test Specifications]]
 
 ---
@@ -7,9 +6,7 @@
 ## ■ 概要
 
 本ページでは、本プロジェクトにおけるUI Assertionsレイヤーの設計方針について定義します。
-
 UI Assertionsは、UIテストにおける検証責務を集約するための専用レイヤーです。
-
 本プロジェクトでは、業務操作をFlow Layerへ集約し、UI状態の検証をUI Assertionsへ集約することで、責務分離と保守性向上を実現しています。
 
 ---
@@ -48,19 +45,15 @@ UI Assertionsは以下の責務を持ちます。
 
 ```mermaid
 flowchart LR
-
 Spec["Spec"]
 Assert["UI Assertions"]
 Flow["Flow"]
 Page["Page Object"]
 UI["Browser / UI"]
-
 Spec --> Assert
 Spec --> Flow
-
 Flow --> Page
 Page --> UI
-
 Assert --> UI
 ```
 
@@ -70,20 +63,18 @@ Assert --> UI
 
 現在のプロジェクトでは以下のUI Assertionsを実装しています。
 
-* loginAssertions.ts
-* logoutAssertions.ts
-* cartAssertions.ts
-* cartBadgeAssertions.ts
-* checkoutAssertions.ts
+* loginAssertions.ts：ログイン成功・失敗時の画面表示、エラーメッセージ表示を検証
+* logoutAssertions.ts：ログアウト後のログイン画面遷移を検証
+* cartAssertions.ts：商品追加・削除後のカート内容表示を検証
+* cartBadgeAssertions.ts：カートバッジの件数・表示/非表示を検証
+* checkoutAssertions.ts：Checkout各ステップの画面遷移・完了表示を検証
 
 ---
 
 ## ■ Spec層との関係
 
 Spec層はUI状態を直接検証しません。
-
 UI検証はすべてUI Assertionsを経由して実行します。
-
 これにより、Spec層は業務シナリオの記述に専念できます。
 
 ```ts
@@ -91,7 +82,6 @@ await loginFlow.login(
   user.username,
   user.password
 );
-
 await verifyLoginSuccess(
   page
 );
@@ -102,9 +92,7 @@ await verifyLoginSuccess(
 ## ■ Flow層との関係
 
 Flow層は業務操作のみを担当します。
-
 UI AssertionsはFlowが実行した結果を検証します。
-
 そのため、
 
 * Flow＝操作
@@ -138,21 +126,6 @@ UI Assertions導入により以下を実現しています。
 
 ---
 
-## ■ 設計思想
-
-UIテストは「操作」と「検証」を分離することで保守性を向上させます。
-
-本プロジェクトでは、
-
-* Flow Layer
-* UI Assertions Layer
-
-を分離することで、業務操作とUI検証を独立管理できる構成を採用しています。
-
-これにより長期運用を前提としたE2Eテスト基盤を実現しています。
-
----
-
 ## ■関連ページ
 
 * [[UI Test Specifications]]
@@ -166,5 +139,4 @@ UIテストは「操作」と「検証」を分離することで保守性を向
 ## ■ 補足
 
 UI AssertionsはUIテスト専用の検証レイヤーです。
-
-APIテストについては別途 apiAssertions を利用し、UIテストとAPIテストの検証責務を明確に分離しています。
+APIテストについては別途 [[API Assertions設計]] を利用し、UIテストとAPIテストの検証責務を明確に分離しています。
