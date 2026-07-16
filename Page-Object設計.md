@@ -1,23 +1,20 @@
 # Page Object設計
+[[テストアーキテクチャ（Flow / Page Object / Fixture）]]
+
+---
 
 ## ■概要
 
 本ページでは、本プロジェクトにおけるPage Object Layerの役割と責務について説明します。
-
 Page Objectは画面単位のUI操作を管理するレイヤーであり、
 DOM操作およびセレクタ管理を担当します。
 
-詳細なテストアーキテクチャ全体については
-「[[テストアーキテクチャ（Flow / Page Object / Fixture）]]」を参照してください。
-
 ```mermaid
 flowchart TD
-
 Spec["Spec層"]
 Flow["Flow Layer"]
 Page["Page Object"]
 DOM["DOM / UI"]
-
 Spec --> Flow --> Page --> DOM
 ```
 
@@ -58,27 +55,21 @@ Spec --> Flow --> Page --> DOM
 
 ```ts
 export class LoginPage {
-
   async enterUsername(
     username: string
   ) {
-
     await this.usernameInput.fill(
       username
     );
   }
-
   async enterPassword(
     password: string
   ) {
-
     await this.passwordInput.fill(
       password
     );
   }
-
   async clickLogin() {
-
     await this.loginButton.click();
   }
 }
@@ -120,28 +111,48 @@ Checkout画面を担当します。
 - 購入確認
 - 完了画面操作
 
+```ts
+export class CheckoutPage {
+  async enterFirstName(firstName: string) {
+    await this.firstNameInput.fill(firstName);
+  }
+  async enterLastName(lastName: string) {
+    await this.lastNameInput.fill(lastName);
+  }
+  async enterPostalCode(postalCode: string) {
+    await this.postalCodeInput.fill(postalCode);
+  }
+  async clickContinue() {
+    await this.continueButton.click();
+  }
+  async clickFinish() {
+    await this.finishButton.click();
+  }
+}
+```
+
 ---
 
 ## ■HeaderComponent
 
-共通ヘッダーを担当します。
+共通ヘッダーを担当します。複数画面から共通利用される、画面をまたぐコンポーネントです。
 
 ### ■責務
 
 - カートバッジ取得
-- メニュー表示
+- メニュー表示（MenuPageの呼び出し口として機能）
 - 共通ナビゲーション操作
 
 ---
 
 ## ■MenuPage
 
-サイドメニューを担当します。
+サイドメニューを担当します。HeaderComponent経由で開かれるメニュー内の操作を管理します。
 
 ### ■責務
 
 - ログアウト操作
-- メニュー制御
+- メニュー内リンクの制御
 
 ---
 
@@ -157,28 +168,16 @@ Checkout画面を担当します。
 ## ■Flow Layerとの関係
 
 Flow Layerは複数のPage Objectを組み合わせて業務フローを構成します。
-
 Page Objectは画面単位のUI操作のみを提供し、
 業務ロジックは保持しません。
 
 ```mermaid
 flowchart LR
-
 Flow["Flow Layer"]
 Page["Page Object"]
 Selector["Selector / DOM"]
-
 Flow --> Page --> Selector
 ```
-
----
-
-## ■補足
-
-Page ObjectはUI操作を担当する最小単位のレイヤーです。
-
-Flow Layerとの責務分離やアーキテクチャ全体については、
-「[[テストアーキテクチャ（Flow / Page Object / Fixture）]]」を参照してください。
 
 ---
 
