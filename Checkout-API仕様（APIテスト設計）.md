@@ -1,5 +1,4 @@
 # Checkout API仕様（APIテスト設計）
-
 [[API Test Specifications]]
 
 ---
@@ -10,6 +9,29 @@
 Checkout実行時のリクエスト検証・レスポンス検証・
 異常系レスポンス制御をHTTPレベルで確認します。
 本APIはMSWによりMock化されています。
+
+---
+
+## ■ 仕様統一対応
+
+本APIでは過去に `id` と `checkoutId` の仕様不一致が存在しました。
+現在はMSWレスポンス仕様とAssertion実装を統一しています。
+
+### ■ 修正内容
+
+Before：
+
+- expect(body.id)
+
+After：
+
+- expect(body.checkoutId)
+
+### ■ 修正結果
+
+- Assertion不一致解消
+- MSW仕様統一
+- API契約整合性確立
 
 ---
 
@@ -116,88 +138,16 @@ MSWの設計・ライフサイクル・共通構成については
 
 ## ■ 設計思想
 
-### ■ APIテスト分離設計
-
 本APIテストはUIテストとは完全分離されています。
 
 - UI：画面遷移検証
 - API：HTTP契約検証
 
----
+Checkout APIでは「実行」と「検証」を明確に分離しており、
+Assertion層（expect検証）・Schema層（型・構造契約）・Fixture / apiHelper層（API実行）
+の3層構造で管理しています。
 
-### ■ Assertion設計
-
-レスポンス検証は専用のAssertion層で管理されています。
-本プロジェクトでは以下の検証レイヤーを分離しています。
-
-#### ■ Assertion層
-
-- expect系の検証ロジック
-- HTTPステータス検証
-- レスポンス構造チェック
-
-#### ■ Schema層
-
-- レスポンス型定義
-- バリデーション（Zod等）
-- 構造契約保証
-
-#### ■ Fixture / apiHelper層
-
-- API実行処理
-- リクエスト制御
-
-これにより、「実行」と「検証」を完全に分離しています。
-
----
-
-### ■ Schema設計
-
-レスポンス構造はschemaで管理しています。
-
-- 型定義
-- バリデーション
-- 構造整合性維持
-
----
-
-### ■ テスト設計方針
-
-本テストでは「HTTP契約」を検証対象としています。
-
-例：
-
-- status code
-- checkoutId返却
-- error返却
-- レスポンス構造
-
----
-
-## ■ 仕様統一対応
-
-本APIでは過去に
-`id` と `checkoutId`
-の仕様不一致が存在しました。
-現在はMSWレスポンス仕様とAssertion実装を統一しています。
-
-### ■ 修正内容
-
-Before：
-
-- expect(body.id)
-
-After：
-
-- expect(body.checkoutId)
-
----
-
-### ■ 修正結果
-
-- Assertion不一致解消
-- MSW仕様統一
-- API契約整合性確立
+各層の詳細構成については [[API Test Specifications]] を参照してください。
 
 ---
 
