@@ -1,5 +1,4 @@
 # Cart API仕様（APIテスト設計）
-
 [[API Test Specifications]]
 
 ---
@@ -63,40 +62,6 @@ HTTPレベルでのレスポンス検証を行います。
 
 ---
 
-## ■ テスト分類
-
-### ■ 正常系
-
-- Cart追加成功
-- quantityデフォルト補完
-- Cart一覧取得
-- Cart削除成功
-
----
-
-### ■ 異常系
-
-- productId未指定
-- 空リクエスト
-
----
-
-### ■ MSW確認系
-
-- MSW intercept確認
-
----
-
-## ■ API観点の検証ポイント
-
-- HTTPステータスコード
-- items構造整合性
-- quantity補完
-- errorレスポンス
-- MSW intercept動作
-
----
-
 ## ■ 実装テストカバレッジ（8件）
 
 本プロジェクトではCart APIに対して以下8テストを実装しています。
@@ -104,7 +69,7 @@ HTTPレベルでのレスポンス検証を行います。
 ### ■ 正常系
 
 - Cart追加成功
-- quantity未指定時のデフォルト補完
+- quantity未指定時のデフォルト補完（quantity省略時は1件として扱うビジネスルールの検証）
 - Cart一覧取得
 - Cart削除成功
 
@@ -117,6 +82,16 @@ HTTPレベルでのレスポンス検証を行います。
 
 - MSW動作確認（Cart追加）
 - MSW intercept確認
+
+---
+
+## ■ API観点の検証ポイント
+
+- HTTPステータスコード
+- items構造整合性
+- quantity補完
+- errorレスポンス
+- MSW intercept動作
 
 ---
 
@@ -135,58 +110,17 @@ MSWの設計・ライフサイクル・共通構成については
 
 ## ■ 設計思想
 
-### ■ APIテスト分離設計
-
 本APIテストはUIテストとは完全分離されています。
 
 - UI：画面状態検証
 - API：HTTP契約検証
 
----
+Cart APIは「状態管理API」であるため、Fixture層では
+add / get / delete の操作を業務単位で抽象化して提供しています。
+レスポンス構造はSchema層で型・整合性を管理し、
+「HTTP契約」を検証対象としたテスト構成としています。
 
-### ■ Helper / Fixture設計
-
-Cart APIは以下の2層構造で実行されています。
-
-#### ■ apiHelper
-
-- HTTPリクエスト実行層
-- endpoint統一（cart/add / cart/get / cart/delete）
-- request処理の共通化
-- MSW / ReqRes差異吸収
-
-#### ■ Fixture
-
-- Cart APIの業務インターフェース層
-- add / get / delete の操作抽象化
-- テストコードからHTTP詳細を完全排除
-- 状態操作（業務単位）として提供
-
-Cart APIは「状態管理API」であるため、
-Fixture層で業務単位の操作として扱う設計になっています。
-
----
-
-### ■ Schema設計
-
-レスポンス構造はschemaで管理しています。
-
-- 型定義
-- バリデーション
-- レスポンス整合性維持
-
----
-
-### ■ テスト設計方針
-
-本テストでは「HTTP契約」を検証対象としています。
-
-例：
-
-- status code
-- items構造
-- quantity補完
-- error返却
+各層の詳細構成については [[API Test Specifications]] を参照してください。
 
 ---
 
