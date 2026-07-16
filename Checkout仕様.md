@@ -1,5 +1,4 @@
 # Checkout仕様（E2Eテスト設計）
-
 [[UI Test Specifications]]
 
 ---
@@ -7,7 +6,6 @@
 ## ■ 概要
 
 Checkout機能はECサイトにおける購入フローを再現したE2Eテスト対象です。
-
 以下の3ステップ構成を持ちます。
 
 - Step1：購入情報入力（First Name / Last Name / Postal Code）
@@ -16,7 +14,7 @@ Checkout機能はECサイトにおける購入フローを再現したE2Eテス�
 
 本テストでは、この購入フローに対して正常系・異常系・キャンセル系の観点から検証を行っています。
 
-対象サイト：  
+対象サイト：
 https://www.saucedemo.com/
 
 ---
@@ -28,21 +26,13 @@ https://www.saucedemo.com/
 Checkoutは以下の画面遷移で構成されます。
 
 Inventory（商品一覧）
-
 ↓
-
 Cart（カート）
-
 ↓
-
 Checkout Step1（購入情報入力）
-
 ↓
-
 Checkout Step2（注文内容確認）
-
 ↓
-
 Complete（購入完了）
 
 ---
@@ -55,6 +45,29 @@ Complete（購入完了）
 - 購入情報入力 → Step2へ遷移
 - Finish（購入確定） → Completeへ遷移
 - Cancel → 前画面へ復帰
+
+---
+
+### ■ キャンセル系の遷移
+
+キャンセル系5パターンの遷移先を図で示します。
+
+```mermaid
+flowchart TD
+
+Inventory["Inventory（商品一覧）"]
+Cart["Cart（カート）"]
+Step1["Checkout Step1（入力）"]
+Step2["Checkout Step2（確認）"]
+
+Inventory -->|Continue Shopping| Inventory
+Cart -->|Continue Shoppingで戻る| Inventory
+Cart -->|Checkoutへ進む| Step1
+Step1 -->|Cancel（入力途中）| Cart
+Step1 -->|Cancel（入力完了後）| Cart
+Step1 -->|Continue| Step2
+Step2 -->|Cancel| Cart
+```
 
 ---
 
