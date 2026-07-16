@@ -1,12 +1,11 @@
 # APIテスト仕様まとめ（E2Eテスト設計）
-
 [[Home]]
 
 ---
 
 本WikiはECサイト（SauceDemo）におけるAPIテスト仕様の全体設計をまとめたものです。
 
-本プロジェクトにおけるAPIテストは、UI E2Eテストとは完全に分離されており、  
+本プロジェクトにおけるAPIテストは、UI E2Eテストとは完全に分離されており、
 HTTP契約（Contract）の検証を目的としたテストレイヤーとして設計されています。
 
 ---
@@ -31,12 +30,6 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 
 ---
 
-## ■ API共通設計
-
-- [[API Schema設計（Contract   Type   Validation）]]
-
----
-
 ## ■ API設計レイヤー
 
 本APIテストは以下の責務分離構造で構成されています。
@@ -46,16 +39,6 @@ APIテストはUIテストの代替ではなく、補助検証レイヤーとし
 - apiHelper層：HTTPリクエスト実行の統一レイヤー
 - MSW / ReqRes層：API実体（Mock / 外部API）
 - Schema層：レスポンス型定義およびAPI契約検証レイヤー
-
----
-
-## ■ 関連ページ
-
-- [[API Assertions設計]]
-
----
-
-## ■ APIテスト全体アーキテクチャ
 
 ```mermaid
 flowchart TD
@@ -105,46 +88,22 @@ MSWはAPIテストにおけるMock制御レイヤーとして動作します。
 - CI環境での安定化
 - 外部API依存の排除
 
----
-
-## ■ MSWとの構造関係
-
-```mermaid
-flowchart TD
-
-Test["Spec Test"]
-
-Execute["API Helper実行"]
-
-Request["HTTP Request"]
-
-MSW["MSW Mock Layer"]
-
-Response["Response"]
-
-Assert["Assertion"]
-
-Schema["Schema Validation"]
-
-Test --> Execute
-Execute --> Request
-Request --> MSW
-MSW --> Response
-Response --> Assert
-Response --> Schema
-```
+MSWの設計・ライフサイクル・共通構成については
+[[MSW（Mock Service Worker）構成設計]] を参照してください。
 
 ---
 
-## ■ API共通設計
+## ■ API構成内訳
 
 本プロジェクトのAPIは以下の2系統で構成されています。
 
 ### ■ 外部API（ReqRes）
+
 - Login API
 - User API
 
 ### ■ Mock API（MSW）
+
 - Cart API
 - Checkout API
 - Logout API
@@ -172,6 +131,13 @@ APIテストでは以下を検証対象とします。
 - API実行はFixture or apiHelperに集約する
 - MSWで外部通信を完全制御する
 - レスポンスベースで検証を行う
+
+---
+
+## ■ 関連ページ
+
+- [[API Schema設計（Contract   Type   Validation）]]
+- [[API Assertions設計]]
 
 ---
 
