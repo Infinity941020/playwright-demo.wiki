@@ -1,13 +1,12 @@
 # Flow Layer設計
+[[テストアーキテクチャ（Flow / Page Object / Fixture）]]
+
+---
 
 ## ■概要
 
 本ページでは、本プロジェクトにおけるFlow Layerの役割と責務について説明します。
-
 Flow Layerは、Spec層とPage Object層の中間に位置し、UI操作を業務フローとして抽象化するレイヤーです。
-
-詳細なテストアーキテクチャ全体については
-「[[テストアーキテクチャ（Flow / Page Object / Fixture）]]」を参照してください。
 
 ---
 
@@ -31,11 +30,9 @@ Flow Layerは、Spec層とPage Object層の中間に位置し、UI操作を業�
 
 ```mermaid
 flowchart TD
-
 Spec["Spec層"]
 Flow["Flow Layer"]
 Page["Page Object"]
-
 Spec --> Flow --> Page
 ```
 
@@ -51,6 +48,18 @@ Spec --> Flow --> Page
 - ユーザー入力
 - ログイン実行
 
+```ts
+export class LoginFlow {
+  constructor(private loginPage: LoginPage) {}
+  async login(username: string, password: string) {
+    await this.loginPage.open();
+    await this.loginPage.enterUsername(username);
+    await this.loginPage.enterPassword(password);
+    await this.loginPage.clickLogin();
+  }
+}
+```
+
 ---
 
 ## ■CartFlow
@@ -64,6 +73,23 @@ Spec --> Flow --> Page
 - カート画面遷移
 - カート状態変更
 
+```ts
+export class CartFlow {
+  constructor(
+    private inventoryPage: InventoryPage,
+    private cartPage: CartPage
+  ) {}
+  async addItemsToCart(itemNames: string[]) {
+    for (const name of itemNames) {
+      await this.inventoryPage.addItem(name);
+    }
+  }
+  async goToCart() {
+    await this.inventoryPage.openCart();
+  }
+}
+```
+
 ---
 
 ## ■CheckoutFlow
@@ -76,8 +102,8 @@ Spec --> Flow --> Page
 - 購入者情報入力
 - 購入確認
 - 購入完了
-- 入力エラー制御
-- キャンセル遷移
+- 入力エラー発生時の画面遷移制御
+- キャンセル時の画面遷移制御
 
 ---
 
@@ -93,15 +119,11 @@ Spec --> Flow --> Page
 
 ```ts
 import { LoginPage } from '../pages/LoginPage';
-
 export class LogoutFlow {
-
   constructor(
     private loginPage: LoginPage
   ) {}
-
   async logout() {
-
     await this.loginPage.openMenu();
     await this.loginPage.clickLogout();
   }
@@ -122,28 +144,16 @@ export class LogoutFlow {
 ## ■Spec層との関係
 
 Spec層はFlow Layerのみを利用します。
-
 Flow LayerがPage Objectを組み合わせることで、
 Spec層は業務シナリオの記述に集中できます。
 
 ```mermaid
 flowchart LR
-
 Scenario["業務シナリオ"]
 Flow["Flow操作"]
 UI["UI操作"]
-
 Scenario --> Flow --> UI
 ```
-
----
-
-## ■補足
-
-Flow Layerは複数画面にまたがる業務操作を管理するレイヤーです。
-
-Page Objectとの責務分離やテストアーキテクチャ全体については、
-「テストアーキテクチャ（Flow / Page Object / Fixture）」を参照してください。
 
 ---
 
